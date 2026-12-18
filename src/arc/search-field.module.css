@@ -1,0 +1,38 @@
+/* Arc UI · https://uiarc.dev/r/search-field.json */
+.shell {
+  padding-right: 3px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .shell:hover:not(:focus-within) {
+    border-color: var(--border-strong);
+  }
+}
+.shell > label {
+  cursor: text;
+  color: var(--text-muted);
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+.shell:focus-within > label,
+.shell[data-filled] > label,
+.shell button:hover svg {
+  color: var(--foreground);
+}
+/* Reserve one slot for the shortcut and the animated clear button. */
+.clearSlot {
+  display: grid;
+  flex: none;
+  place-items: center;
+  min-width: var(--control-inner);
+  height: var(--control-inner);
+}
+.clearSlot > * {
+  grid-area: 1 / 1;
+}
+.shortcut {
+  display: inline-flex;
+  padding-right: 4px;
+}
+.shell[data-filled] .shortcut,
+.shortcut:has(+ button) {
+  visibility: hidden;
+}

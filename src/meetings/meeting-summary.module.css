@@ -1,0 +1,255 @@
+/* Arc Meeting summary, styled for the Semantic Zoom panel. */
+.root {
+  container: meeting-summary / inline-size;
+  --inset-x: clamp(14px, 4cqi, 22px);
+  width: min(100%, 640px);
+  min-width: 0;
+  margin-inline: auto;
+  color: var(--foreground);
+  background: var(--surface-raised);
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-resting);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+.header, .footer, .when, .stack, .stackFaces, .sectionHead, .quoteHead,
+.meta, .owner, .due, .credit, .modelName, .tools, .state, .loading {
+  display: flex;
+  align-items: center;
+  gap: var(--control-gap);
+}
+.header {
+  padding: 18px var(--inset-x);
+  border-bottom: 1px solid var(--edge);
+  gap: 12px;
+}
+.heading {
+  flex: 1;
+  min-width: 0;
+}
+.platform, .stateIcon, .face, .marker, .checkCell {
+  flex: none;
+  display: grid;
+  place-items: center;
+}
+.platform, .stateIcon {
+  width: var(--control);
+  height: var(--control);
+  background: var(--surface-muted);
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-control);
+}
+.title {
+  font-size: var(--text-base);
+  font-weight: var(--weight-strong);
+  letter-spacing: var(--tracking-title);
+}
+.when, .more, .progress, .meta, .timestamp, .quoteHead, .credit {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.when, .credit {
+  gap: 3px 8px;
+  flex-wrap: wrap;
+}
+.when { margin-top: 3px; }
+.when > span, .credit > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.when > * + *::before, .credit > * + *::before {
+  content: '';
+  width: 3px;
+  height: 3px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--text-muted);
+}
+.stack {
+  flex: none;
+  border-radius: var(--radius-pill);
+  cursor: default;
+}
+.stackFaces { gap: 0; }
+.face {
+  width: 19px;
+  height: 19px;
+  font-size: 10px;
+  line-height: 1;
+  font-weight: var(--weight-strong);
+  color: var(--text-reading);
+  background: var(--surface-hover);
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+}
+.stackFaces .face {
+  width: 28px;
+  height: 28px;
+  font-size: 11px;
+  box-shadow: 0 0 0 2px var(--surface-raised);
+}
+.stackFaces .face + .face { margin-left: -5px; }
+.stackFaces .face:nth-child(even) { background: var(--surface-selected); }
+.bodyOuter, .body, .count { position: relative; }
+.loading, .state { padding: 24px var(--inset-x); }
+.loading { min-height: 100px; justify-content: center; }
+.spinner { animation: rotate 850ms linear infinite; }
+@keyframes rotate { to { transform: rotate(360deg); } }
+.state { align-items: flex-start; gap: 12px; }
+.stateDanger { color: var(--danger); border-color: var(--danger-border); background: var(--danger-bg); }
+.stateCopy { min-width: 0; }
+.stateTitle { font-weight: var(--weight-strong); }
+.stateText { margin-top: 4px; color: var(--text-secondary); }
+.stateCopy > button { margin-top: 14px; }
+.notes { padding: 20px var(--inset-x); }
+.section + .section { margin-top: 20px; }
+.sectionHead { justify-content: space-between; flex-wrap: wrap; gap: 4px; }
+.sectionTitle { font-size: var(--text-sm); font-weight: var(--weight-strong); }
+.count, .count > span { display: inline-block; }
+.list { margin-top: 6px; list-style: none; }
+.point, .item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto;
+  align-items: flex-start;
+  gap: 9px;
+  padding-block: 5px;
+  line-height: 1.6;
+  color: var(--text-reading);
+}
+.item { grid-template-columns: 16px minmax(0, 1fr); }
+.item + .item { margin-top: 3px; }
+.itemBody, .pointText, .itemText { min-width: 0; }
+.itemBody[data-compact] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 9px;
+  align-items: start;
+}
+.itemBody[data-compact] .meta { margin-top: 0; }
+.marker, .checkCell { height: 1.6em; color: var(--text-secondary); }
+.bullet { width: 4px; height: 4px; border-radius: 50%; background: var(--text-muted); }
+.pointAside, .progress, .meta { transition: opacity var(--duration-fast) var(--ease-standard); }
+.pointAside { display: flex; }
+.timestamp {
+  position: relative;
+  line-height: 1.6;
+  padding: 1px 5px;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+}
+.timestamp::before, .checkbox::before {
+  content: '';
+  position: absolute;
+  inset: -5px 0;
+}
+[data-active] .timestamp, .timestamp:hover, .timestamp:focus-visible {
+  background: var(--surface-selected);
+  color: var(--foreground);
+}
+.quote {
+  position: absolute;
+  z-index: 3;
+  top: calc(100% + 3px);
+  right: 0;
+  width: min(100%, 390px);
+  padding: 12px 14px;
+  background: var(--surface-muted);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-control);
+  box-shadow: var(--shadow-floating);
+  color: var(--text-reading);
+  pointer-events: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.quote[data-above] { bottom: calc(100% + 3px); top: auto; }
+.quote[data-pinned] { pointer-events: auto; }
+.quoteName { font-weight: var(--weight-strong); color: var(--foreground); }
+.quoteTime { margin-left: auto; flex: none; }
+.quoteText { margin-top: 6px; white-space: pre-wrap; }
+.checkbox {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  border-radius: 5px;
+  box-shadow: inset 0 0 0 1.25px color-mix(in oklab, var(--text-muted) 65%, var(--surface-muted));
+  transition: transform var(--duration-instant) var(--ease-standard), box-shadow var(--duration-fast);
+}
+.checkbox::before { inset: -8px; }
+.checkbox[aria-disabled] { cursor: default; }
+.checkbox[aria-busy] { opacity: .55; cursor: progress; }
+.checkbox:enabled:hover { box-shadow: inset 0 0 0 1.25px var(--foreground); }
+.checkbox:active:not([aria-disabled]) { transform: scale(.9); }
+.checkFill, .checkMark { position: absolute; inset: 0; border-radius: inherit; }
+.checkFill { background: var(--primary); }
+.checkMark { color: var(--on-primary); width: 16px; height: 16px; }
+.strike {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 53%;
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: color var(--duration-fast), background-size var(--duration-instant) var(--ease-standard);
+}
+.item[data-done] .strike {
+  color: var(--text-muted);
+  background-size: 100% 1px;
+  transition-duration: var(--duration-standard);
+}
+.meta {
+  gap: 5px 14px;
+  flex-wrap: wrap;
+  margin-top: 5px;
+  line-height: var(--leading-body);
+}
+.meta > .timestamp { margin-left: auto; }
+.owner, .due { gap: 5px; min-width: 0; }
+.ownerShort { display: none; }
+.footer {
+  padding: 9px calc(var(--inset-x) - 5px) 9px var(--inset-x);
+  border-top: 1px solid var(--edge);
+  justify-content: space-between;
+}
+.credit, .modelName { min-width: 0; }
+.tools { gap: 1px; flex: none; }
+.tools [data-copy='copied'] { color: var(--success); }
+.tools [data-copy='error'] { color: var(--danger); }
+.hidden { visibility: hidden; opacity: 0; }
+.enter, .chunk { animation: reveal var(--duration-fast) var(--ease-standard) both; }
+@keyframes reveal { from { opacity: 0; } to { opacity: 1; } }
+.root[data-reduced] *, .root[data-reduced] *::before {
+  animation: none;
+  transition: none;
+  transform: none;
+}
+@container meeting-summary (max-width: 520px) {
+  .ownerFull {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .ownerShort { display: inline; }
+}
+@container meeting-summary (max-width: 460px) {
+  .header { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 9px; }
+  .stack { grid-column: 2; justify-self: start; }
+  .stackFaces .face { width: 24px; height: 24px; }
+  .when { gap: 3px 6px; }
+  .point, .item { column-gap: 7px; }
+  .meta { column-gap: 10px; }
+  .credit { flex-direction: column; align-items: flex-start; }
+  .credit > * + *::before { display: none; }
+}
+@container meeting-summary (max-width: 330px) {
+  .header { align-items: start; }
+  .platform { width: 29px; height: 29px; }
+  .when > * + *::before { display: none; }
+  .when { flex-direction: column; align-items: flex-start; }
+}

@@ -1,0 +1,74 @@
+@font-face {
+  font-family: 'Inter Variable';
+  src: url('../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  color-scheme: light;
+  --foreground: #252331;
+  --surface: #f7f7fa;
+  --surface-raised: #fff;
+  --surface-hover: #f5f4f9;
+  --primary: #312851;
+  --primary-hover: #41356a;
+  --on-primary: #fff;
+  --text-muted: #625f73;
+  --text-secondary: #615d73;
+  --accent: #7758be;
+  --edge: #dfdde9;
+  --glass: #fff;
+  --border-strong: #d9d5e3;
+  --panel-gutter: 26px;
+}
+button, textarea { border: 0; background: transparent; padding: 0; color: inherit }
+h1, h2, p { margin: 0 }
+.lab { display: flex; flex-direction: column; height: 100%; padding: 0 32px }
+.lab header, .lab header > div, .lab nav button, .lab-meta > div, .lab-stop { display: flex; align-items: center; gap: 9px }
+.lab header { min-height: 66px; justify-content: space-between; border-bottom: 1px solid var(--edge) }
+.lab header > div { color: var(--text-secondary); font-size: 14px }
+.lab header svg { color: var(--accent); stroke-width: 3 }
+.lab header b { font-weight: 660; color: var(--foreground); font-size: 16px; letter-spacing: -.04em }
+.lab header span { color: #b1acbc; margin: 0 4px }
+.lab header small, .lab footer, .lab-meta { font-size: 12px; color: var(--text-secondary) }
+.lab main { display: grid; grid-template-columns: 244px minmax(0, 740px); flex: 1; min-height: 0; width: min(100%,1024px); margin: 0 auto; gap: 38px; padding: clamp(18px,5vh,56px) 0 }
+.lab aside { padding-top: 16px }
+.lab h1 { font-size: 20px; letter-spacing: -.035em; font-weight: 600 }
+.lab aside > p, .lab-empty p { color: var(--text-secondary); line-height: 1.6; margin-top: 8px }
+.lab nav { display: grid; gap: 6px; margin: 24px 0 }
+.lab nav button { padding: 12px; border-radius: 10px; font-size: 13px; font-weight: 510; color: #514e62 }
+.lab nav button:hover { background: #edebf5 }
+.lab nav button[aria-pressed=true] { background: #eae5fb; color: #5638a2; font-weight: 600 }
+.lab-meta { border-top: 1px solid var(--edge); padding-top: 16px; line-height: 1.9; font-variant-numeric: tabular-nums }
+.lab-meta svg { color: #137a75 }
+.lab-meta p { margin-top: 6px }
+.lab-chat { background: #fff; border: 1px solid var(--edge); border-radius: 20px; box-shadow: 0 5px 22px #2f245207; display: flex; flex-direction: column; min-height: 0; min-width: 0; padding-top: 14px }
+.lab-chat [role=log] li[data-mine] > div { padding: 12px 17px }
+.lab-chat [role=log] li[data-mine] { margin-bottom: 4px }
+.lab footer { border-top: 1px solid #f1f0f6; margin-top: 10px; text-align: center; padding: 12px 18px; text-wrap: balance }
+.lab-empty { margin: auto; max-width: 400px; text-align: center; padding: 20px }
+.lab-empty svg { margin-bottom: 16px; color: var(--accent) }
+.lab-empty h2 { font-size: 20px; font-weight: 600 }
+.lab-stop { margin: 10px auto 0; padding: 4px; font-size: 12px; color: #70418c }
+@media (max-width: 800px) {
+  :root { --panel-gutter: 12px }
+  .lab { padding: 0 12px }
+  .lab header { min-height: 48px }
+  .lab header > div { font-size: 0; gap: 6px }
+  .lab header small { font-size: 11px }
+  .lab header span { display: none }
+  .lab main { display: flex; flex-direction: column; gap: 10px; padding: 10px 0 12px }
+  .lab aside { padding: 0 }
+  .lab aside h1, .lab aside > p, .lab-meta > div { display: none }
+  .lab nav { grid-template-columns: repeat(3,1fr); margin: 0; gap: 3px }
+  .lab nav button { font-size: 12px; justify-content: center; gap: 6px; padding: 10px 3px; text-align: center; text-wrap: balance }
+  .lab-meta { padding: 0; border-top: 0; text-align: center; line-height: 1.2 }
+  .lab-meta p { margin-top: 10px; font-size: 11px }
+  .lab-chat { flex: 1; padding-top: 2px; border-radius: 14px }
+  .lab-chat [role=log] > li:not([data-mine]) > div { padding: 4px }
+  .lab-chat [role=log] > li[data-mine] > div { max-width: 94%; padding: 9px 12px }
+  .lab footer { margin-top: 0; padding: 8px 12px; font-size: 11px }
+}
+@media (max-width: 490px) { .lab nav svg { display: none } }
+/* Only one answer is visible in the lab. Keep its citations unobstructed. */
+.lab-chat [data-chat-scroller] + button { display: none }

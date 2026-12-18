@@ -1,0 +1,102 @@
+/* Arc UI Dialog • https://uiarc.dev/r/dialog.json */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 52;
+  background: var(--backdrop);
+  backdrop-filter: blur(7px);
+}
+.content {
+  position: fixed;
+  z-index: 53;
+  inset: 0;
+  width: min(100vw - 32px, 440px);
+  height: fit-content;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  background: var(--surface-raised);
+  color: var(--foreground);
+  box-shadow: var(--shadow-floating);
+}
+.content:focus {
+  outline: none;
+}
+.palette {
+  width: min(670px, 100% - 24px);
+  margin-top: min(12dvh, 96px);
+  max-height: 75dvh;
+  background: var(--surface);
+  transform-origin: top center;
+}
+@media (max-width: 520px), (max-height: 520px) {
+  .palette {
+    margin-top: 12px;
+    max-height: calc(100dvh - 24px);
+  }
+}
+.overlay[data-state='closed'],
+.content[data-state='closed'] {
+  pointer-events: none !important;
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 20px;
+  border-bottom: 1px solid var(--border);
+}
+.header h2 {
+  font: var(--font-normal) var(--text-2xl) / var(--leading-2xl) var(--font-display);
+  letter-spacing: var(--tracking-display);
+}
+.description {
+  margin-top: 8px;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+.swap {
+  display: block;
+  line-height: var(--leading-body);
+}
+.close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--control-inner);
+  height: var(--control-inner);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: color-mix(in oklab, var(--surface-muted) 65%, transparent);
+  color: var(--text-secondary);
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
+    transform var(--duration-spring) var(--ease-spring);
+}
+@media (hover: hover) and (pointer: fine) {
+  .close:hover {
+    background: var(--surface-muted);
+    color: var(--foreground);
+  }
+}
+.close:active {
+  transform: scale(0.96);
+  transition-duration: var(--duration-fast);
+}
+.body {
+  padding: 20px;
+}
+@media (pointer: coarse) {
+  .close {
+    position: relative;
+  }
+  .close::after {
+    position: absolute;
+    inset: -4px;
+    content: '';
+  }
+}

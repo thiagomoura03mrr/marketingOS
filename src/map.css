@@ -1,0 +1,28 @@
+.filters {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.map-area {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+}
+.map-area > .alert {
+  margin: var(--inset);
+  overflow-wrap: anywhere;
+}
+.map-area > .alert button {
+  font-weight: var(--weight-medium);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.map-empty {
+  overflow: auto;
+  flex: 1;
+  display: grid;
+  place-items: center;
+}

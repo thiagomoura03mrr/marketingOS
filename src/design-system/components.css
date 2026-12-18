@@ -1,0 +1,328 @@
+/* Toolbar surfaces, actions and fields follow the map's floating controls. */
+.toolbar-surface,
+.btn,
+.field {
+  color: var(--foreground);
+  border: 1px solid var(--edge);
+  background: var(--glass);
+  border-radius: var(--radius-control);
+  box-shadow: var(--shadow-resting);
+}
+.toolbar-surface {
+  box-shadow: var(--float-shadow);
+  backdrop-filter: var(--blur);
+}
+.btn,
+.icon-btn,
+.status,
+.issue-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--control-gap);
+}
+.btn {
+  letter-spacing: var(--tracking-body);
+  white-space: nowrap;
+  font-size: var(--text-control);
+  font-weight: var(--weight-medium);
+  line-height: 1.2;
+  padding-inline: 12px;
+  min-height: var(--control);
+}
+.btn:hover:not(:disabled),
+.btn[data-state='open'] {
+  background: var(--surface-hover);
+}
+.btn.primary {
+  background: var(--primary);
+  border-color: transparent;
+  color: var(--on-primary);
+}
+.btn.primary:enabled:hover {
+  background: var(--primary-hover);
+}
+.btn.destructive {
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
+  color: var(--danger);
+}
+.btn.destructive:enabled:hover {
+  background: var(--danger-border);
+  color: var(--foreground);
+}
+.btn.sm {
+  font-size: var(--text-xs);
+  min-height: var(--control-inner);
+  border-radius: var(--radius-md);
+  padding-inline: 10px;
+  gap: 6px;
+}
+.btn.subtle {
+  color: var(--text-secondary);
+}
+.btn.subtle:hover:not(:disabled) {
+  color: var(--foreground);
+}
+.btn.selected,
+.btn.selected:hover:not(:disabled) {
+  background: var(--surface-selected);
+  border-color: var(--border-strong);
+  color: var(--foreground);
+}
+.btn.glass.selected,
+.btn.glass.selected:hover:not(:disabled) {
+  background: var(--warning-bg);
+  border-color: var(--warning-border);
+  color: var(--warning);
+}
+.btn kbd {
+  margin-left: 12px;
+}
+.icon-btn {
+  color: var(--text-secondary);
+  width: var(--control-inner);
+  height: var(--control-inner);
+  flex: none;
+  border-radius: var(--radius-md);
+}
+.icon-btn:enabled:hover,
+.icon-btn.active {
+  background: var(--surface-hover);
+  color: var(--foreground);
+}
+.control-group {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  gap: 2px;
+}
+.field {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: var(--control);
+  gap: var(--control-gap);
+  padding-inline: 12px;
+  font-size: var(--text-sm);
+  transition: border-color var(--duration-fast) var(--ease-standard);
+}
+.field:focus-within {
+  border-color: var(--accent);
+  outline: none;
+}
+.field input {
+  flex: 1;
+  min-width: 0;
+  color: var(--foreground);
+  outline: none;
+}
+.field:has(.icon-btn) {
+  padding-right: 3px;
+}
+.field > svg,
+::placeholder {
+  color: var(--text-secondary);
+}
+kbd,
+.badge {
+  border-radius: var(--radius-sm);
+  padding: 3px 5px;
+  border: 1px solid var(--edge);
+  background: var(--surface-muted);
+  color: var(--text-secondary);
+  font: var(--weight-medium) 11px/1 var(--font-body);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+.badge {
+  color: var(--warning);
+  background: var(--warning-bg);
+  border-color: var(--warning-border);
+}
+
+/* Overlay surfaces are opaque, like the map's hover card. */
+.tooltip,
+.dropdown,
+.toast {
+  z-index: 120;
+  color: var(--foreground);
+  border: 1px solid var(--edge);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-floating);
+  border-radius: var(--radius-panel);
+}
+.tooltip {
+  font-size: var(--text-xs);
+  max-width: 258px;
+  padding: 6px 10px;
+  border-radius: var(--radius-md);
+  pointer-events: none;
+}
+.dropdown {
+  padding: 5px;
+  min-width: min(205px, 100vw - 24px);
+  max-width: min(360px, 100vw - 24px);
+  max-height: var(--radix-dropdown-menu-content-available-height);
+  overflow: auto;
+}
+.dropdown > div {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  padding: 8px;
+}
+.dropdown [role='menuitem'] {
+  position: relative;
+  cursor: pointer;
+  font-size: var(--text-sm);
+  outline: none;
+  border-radius: var(--radius-md);
+  color: var(--text-reading);
+  padding: 7px 9px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: var(--control-inner);
+  overflow-wrap: anywhere;
+}
+.dropdown [role='menuitem'][data-highlighted] {
+  color: var(--foreground);
+}
+.dropdown [role='separator'] {
+  padding: 0;
+  border-top: 1px solid var(--border);
+  margin: 4px;
+}
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 6px 6px 14px;
+  position: fixed;
+  left: 50%;
+  bottom: 74px;
+  translate: -50% 0;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  z-index: 140;
+}
+.warning {
+  color: var(--warning);
+  padding: 10px 20px;
+}
+
+/* Labels, indicators and content shared by both libraries and search. */
+.status,
+.issue-tag {
+  font-size: var(--text-xs);
+  gap: 6px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.issue-tag {
+  font-weight: var(--weight-medium);
+  justify-content: start;
+}
+.dot,
+.status i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: none;
+  display: inline-block;
+  background: currentColor;
+}
+.page-sheet {
+  width: 100%;
+  max-width: var(--page-width);
+  margin-inline: auto;
+  padding: var(--page-top) var(--page-gutter) 64px;
+}
+.data-list {
+  border-top: 1px solid var(--border);
+}
+.data-head,
+.data-row {
+  display: grid;
+  align-items: center;
+  width: 100%;
+  gap: 12px;
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+.data-head {
+  font-size: var(--text-xs);
+  background: var(--surface-raised);
+  padding-block: 10px;
+  font-weight: var(--weight-medium);
+}
+.data-row {
+  min-height: 52px;
+  border-color: var(--border-subtle);
+  outline-offset: -2px;
+}
+.data-row:is(:hover, :focus-visible, .highlight) {
+  background: var(--surface-muted);
+}
+.data-row > svg:last-child {
+  color: var(--text-secondary);
+}
+.data-row:is(:hover, :focus-visible, .highlight) > svg:last-child {
+  color: var(--foreground);
+}
+.empty {
+  display: grid;
+  text-align: center;
+  justify-items: center;
+  gap: 12px;
+  padding: 52px 20px;
+  color: var(--text-secondary);
+}
+.empty h3 {
+  font-size: var(--text-base);
+  color: var(--foreground);
+}
+.badge,
+.empty h3 {
+  position: relative;
+}
+.badge > span,
+.empty h3 > span {
+  display: block;
+}
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 16px;
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  color: var(--text-reading);
+}
+.alert > span {
+  padding-top: 1px;
+}
+.alert[data-tone='warning'] {
+  background: var(--warning-bg);
+  border-color: var(--warning-border);
+  color: var(--warning);
+}
+.alert[data-tone='danger'] {
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
+  color: var(--danger);
+}
+.btn-spinner {
+  animation: spin-button 1s linear infinite;
+}
+@keyframes spin-button {
+  to {
+    transform: rotate(360deg);
+  }
+}

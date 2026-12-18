@@ -1,0 +1,27 @@
+node_modules/
+dist/
+data/
+.env
+*.tsbuildinfo
+
+.env.*
+!.env.example
+.DS_Store
+playwright-report/
+test-results/
+
+# Bases de uso, cópias locais e credenciais
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+*.bak
+*.backup
+backups/
+*.key
+*.pem
+*.p12
+*.pfx
+*.log

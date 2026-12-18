@@ -1,0 +1,642 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>MarketingOS · Plano de implementação</title><style>
+*{box-sizing:border-box} :root{--base:#fcfcfa;--ink:#172522;--light:#52645e;--line:#dfe6df;--dark:#174a41;--accent:#e4f2e6;--tag:#f0f3ee;--white:#fff;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace;scroll-padding-top:92px}
+body{margin:0;background:var(--base);color:var(--ink);font:15px/1.58 var(--sans);text-rendering:optimizeLegibility}
+a{color:var(--dark);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration:underline}
+header{background:var(--base);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+.top,.layout{max-width:1260px;margin:auto;padding-inline:clamp(22px,4vw,64px)}
+.top,.brand,.actions,.milestone,.sectiontitle,.legend,footer{display:flex;align-items:center}
+.top{height:66px;gap:24px}
+.brand{font-size:17px;font-weight:730;gap:9px;letter-spacing:-.5px;color:var(--ink);text-decoration:none}
+.edition,.actions,.legend,footer{font-size:13px;color:var(--light)}
+.actions{margin-left:auto;gap:20px}.actions a{color:inherit;text-decoration:none}
+button,select{color:var(--dark);font:600 13px/1.3 var(--sans);border:1px solid var(--line);border-radius:8px;background:var(--white);padding:9px 14px;cursor:pointer}
+button:hover,select:hover{border-color:var(--dark)}
+.layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:clamp(34px,5vw,72px)}
+aside{border-right:1px solid var(--line);padding-right:22px}
+nav{position:sticky;top:104px;max-height:calc(100vh - 132px);overflow:auto;padding-left:2px}
+nav a{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--light);font-size:14px;padding:8px;border-radius:7px;margin:2px 0}
+nav a[aria-current],nav a:hover{color:var(--dark);background:var(--accent);text-decoration:none}
+nav a[aria-current]{font-weight:650}nav small{font:11px var(--mono);width:16px}
+.navtitle,.eyebrow{font:600 11px/1.5 var(--mono);color:var(--light);letter-spacing:.1em;text-transform:uppercase}
+.navtitle{padding:25px 8px 6px}.navtitle:first-child{padding-top:0}.mobilenav{display:none}
+main{padding-block:46px 28px;min-width:0}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,4.3vw,54px);line-height:1.04;letter-spacing:-.048em;margin:14px 0 12px;font-weight:720}
+.lead{font-size:18px;color:var(--light);line-height:1.4;margin-bottom:30px}
+.roadmap{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--white)}
+.roadmap a{padding:20px 22px;display:block;text-decoration:none;min-width:0}
+.roadmap a+a{border-left:1px solid var(--line)}
+.roadmap a:hover{background:var(--tag)}
+.roadmap a:first-child{color:#fff;background:var(--dark)}
+.roadmap a:first-child:hover{background:#20594e}
+.milestone{gap:9px;font-size:14px;font-weight:600;line-height:1.35}
+.milestone span:first-child,.num{display:grid;place-items:center;width:24px;height:24px;background:var(--accent);color:var(--dark);font:600 12px var(--mono);border-radius:7px;flex-shrink:0}
+.milestone span:last-child{font-size:18px;margin-left:auto}
+.roadmap strong{display:block;font-size:34px;line-height:1.2;letter-spacing:-1.4px;margin:22px 0 3px;font-variant-numeric:tabular-nums}
+.roadmap strong small{font-size:16px;font-weight:450;letter-spacing:0}.tasks{font-size:13px}
+.legend{margin:12px 0 32px;font-size:12px;gap:6px;flex-wrap:wrap;justify-content:space-between}
+section{padding-block:33px 8px;border-top:1px solid var(--line);margin-bottom:28px}
+.sectiontitle{justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+h2{font-size:clamp(23px,3vw,29px);letter-spacing:-.036em;line-height:1.2}
+h3{font-size:19px;letter-spacing:-.02em;line-height:1.36;margin:28px 0 14px}
+p,li{overflow-wrap:anywhere}p+p{margin-top:12px}p+details{margin-top:20px}
+code{font: .91em var(--mono);color:var(--dark);background:var(--tag);border-radius:4px;padding:2px 4px;overflow-wrap:anywhere}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--tag);padding:17px;border-radius:10px}
+pre code{padding:0}
+.twrap{border:1px solid var(--line);border-radius:10px;overflow:auto;margin:20px 0}
+table{border-spacing:0;border-collapse:collapse;width:100%;background:var(--white);font-size:14px;line-height:1.52}
+th,td{text-align:left;padding:13px 14px;vertical-align:top;overflow-wrap:anywhere}
+thead{background:var(--tag);font-size:12px;color:var(--light)}
+td{border-top:1px solid var(--line)}
+td:first-child{font-weight:600;width:24%}
+#visao .twrap:first-of-type td:nth-child(n+3){min-width:102px}
+td[style*="right"]{white-space:nowrap;font-variant-numeric:tabular-nums}
+ul,ol{padding-left:24px}li{padding-left:6px;margin-block:11px}li::marker{color:var(--dark);font-weight:600}
+details{border:1px solid var(--line);border-radius:13px;background:var(--white);margin-block:12px}
+summary{padding:18px 21px;display:flex;align-items:center;list-style:none;gap:15px;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary b{font-size:16px;letter-spacing:-.015em;line-height:1.32;display:block}
+.num{height:36px;width:36px;font-size:13px}
+.info{display:block;color:var(--light);font-size:13px;line-height:1.45;margin-top:4px}
+.expand{color:var(--dark);margin-left:auto;font-size:22px}
+.expand:after{content:"+"}details[open] .expand:after{content:"−"}
+details[open] summary{border-bottom:1px solid var(--line)}
+details:hover{border-color:#a9c3b9}
+.work{padding:18px 22px 20px}
+.work ul{list-style:none;padding:0;margin:0 0 18px}
+.work p+ul{margin-top:16px}.work li{margin:0;padding:10px 0 10px 56px;position:relative}
+.work li:first-child{padding-top:0}
+.work li strong:first-child{position:absolute;left:0;font:600 12px/1.9 var(--mono);color:var(--dark)}
+.criterion{font-size:14px;color:var(--light)}.criterion strong{color:var(--ink)}
+.criterion:first-of-type,ul+.criterion{border-top:1px solid var(--line);padding-top:14px}
+footer{justify-content:space-between;border-top:1px solid var(--line);padding-top:18px}
+@media(max-width:980px){
+.layout{display:block}aside,.edition{display:none}
+.top{height:57px}.mobilenav{position:sticky;top:57px;padding:7px clamp(22px,4vw,64px);display:block;background:var(--base);border-bottom:1px solid var(--line);z-index:1}
+.mobilenav select{width:100%;font-size:14px}.roadmap a{padding:16px 14px}main{padding-top:30px}:root{scroll-padding-top:126px}
+}
+@media(max-width:680px){
+.layout,.top,.mobilenav{padding-inline:16px}.actions{gap:12px}.actions a{display:none}.top{gap:8px}
+.roadmap{display:block}.roadmap a{display:grid;grid-template-columns:1fr auto;gap:5px 10px;align-items:center;padding:16px}
+.roadmap a+a{border-left:0;border-top:1px solid var(--line)}.milestone span:last-child{display:none}
+.roadmap strong{grid-row:1/3;grid-column:2;font-size:23px;margin:0}.tasks{padding-left:33px;font-size:12px}.roadmap strong small{font-size:12px}
+.lead{font-size:16px;margin-bottom:21px}.legend{display:grid;margin-bottom:20px}
+section{padding:24px 0 1px;margin-bottom:22px}
+table,tbody,td,tr{display:block}thead{display:none}tr{padding:12px 14px}tr+tr{border-top:1px solid var(--line)}
+td,td:first-child{border:0;padding:4px 0;width:auto;text-align:left!important}td:first-child{font-size:15px;color:var(--dark)}
+td:not(:first-child):before{content:attr(data-label);display:block;font-size:11px;font-weight:650;color:var(--light)}
+summary{gap:10px;padding:16px 13px}.num{width:29px;height:29px}.info{font-size:12px}summary b{font-size:15px}
+.work{padding:14px}.work li{padding-left:0}.work li strong:first-child{position:static;display:inline-block;margin-right:6px}
+footer{flex-wrap:wrap;gap:14px}
+}
+@media print{
+@page{margin:16mm 15mm}body{background:white;font-size:10.5pt}header,aside,.mobilenav,.toggle,.expand,footer{display:none}
+.layout{display:block;padding:0}main{padding:0}section{margin:10pt 0;padding:12pt 0;break-before:page}#visao{break-before:auto}
+tr,.roadmap,.sectiontitle,li,summary{break-inside:avoid}h2,h3,summary,.sectiontitle{break-after:avoid}
+.twrap{overflow:visible}table{display:table;font-size:9pt}thead{display:table-header-group}tbody{display:table-row-group}tr{display:table-row}td{display:table-cell}td:not(:first-child):before{display:none}
+.roadmap a:first-child{color:var(--dark);background:var(--white)}.work{padding:10pt}
+}
+</style></head><body><header><div class="top"><a class="brand" href="#inicio"><svg aria-hidden="true" width="27" height="27" viewBox="0 0 30 30"><rect width="30" height="30" rx="8" fill="#1a4a43"/><path d="M7 21V9l8 8 8-8v12" fill="none" stroke="#effede" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>MarketingOS</a><span class="edition">Murano &nbsp; / &nbsp; Arquitetura de dados</span><div class="actions"><a href="plano-implementacao.md">Markdown</a><button id="print">Imprimir</button></div></div></header><div class="mobilenav"><select id="navSelect" aria-label="Ir para seção"><option value="visao">Visão executiva</option><option value="arquitetura">Arquitetura</option><option value="mvp">MVP visual</option><option value="leitura">Agente de leitura</option><option value="acao">Primeira ação</option><option value="opcoes">Opções de escala</option><option value="dados">Dados e API</option><option value="corte">Migração e retorno</option><option value="testes">Testes e operação</option></select></div><div class="layout"><aside><nav aria-label="Índice"><div class="navtitle">Plano</div><a href="#visao"><small>01</small>Visão executiva</a><a href="#arquitetura"><small>02</small>Arquitetura</a><div class="navtitle">Entregas</div><a href="#mvp"><small>A</small>MVP visual</a><a href="#leitura"><small>B</small>Agente de leitura</a><a href="#acao"><small>C</small>Primeira ação</a><a href="#opcoes"><small>D</small>Opções de escala</a><div class="navtitle">Engenharia</div><a href="#dados"><small>03</small>Dados e API</a><a href="#corte"><small>04</small>Migração e retorno</a><a href="#testes"><small>05</small>Testes e operação</a></nav></aside><main id="inicio"><div class="eyebrow">Proposta de engenharia &nbsp; / &nbsp; 17 dez 2026</div><h1>Plano de implementação</h1><p class="lead">Do mapa de conhecimento ao primeiro agente com uma ação autorizada.</p><div class="roadmap"><a href="#mvp"><div class="milestone"><span>A</span>MVP visual<span aria-hidden="true">↘</span></div><strong>16–26 <small>dias</small></strong><div class="tasks">4 etapas · 19 tarefas</div></a><a href="#leitura"><div class="milestone"><span>B</span>Agente de leitura<span aria-hidden="true">↘</span></div><strong>12–20 <small>dias</small></strong><div class="tasks">3 etapas · 9 tarefas</div></a><a href="#acao"><div class="milestone"><span>C</span>Primeira ação<span aria-hidden="true">↘</span></div><strong>11–18 <small>dias</small></strong><div class="tasks">3 etapas · 9 tarefas</div></a></div><div class="legend"><span>Esforço por entrega · 1 pessoa dedicada</span><span>10 tarefas condicionais fora das estimativas</span></div><section id="visao" data-i="0"><div class="sectiontitle"><h2>Visão executiva</h2></div><p><strong>Primeira entrega recomendada</strong></p>
+<p>O mapa mantém a experiência atual e passa a usar uma base recuperável, com versões estáveis e relações persistentes. Uma nova sincronização preserva os vínculos confirmados. Uma atualização antiga perde o direito de publicar quando uma mais recente assume o trabalho.</p>
+<div class="twrap"><table>
+<thead>
+<tr>
+<th>Entrega</th>
+<th>O que fica disponível</th>
+<th style="text-align:right">Esforço adicional</th>
+<th style="text-align:right">Acumulado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A · MVP visual</td>
+<td>Base local recuperável, sincronização segura e mapa persistente</td>
+<td style="text-align:right">16–26 dias</td>
+<td style="text-align:right">16–26 dias</td>
+</tr>
+<tr>
+<td>B · Agente de leitura</td>
+<td>Consulta por escopo, autorização e evidência reproduzível</td>
+<td style="text-align:right">12–20 dias</td>
+<td style="text-align:right">28–46 dias</td>
+</tr>
+<tr>
+<td>C · Primeira ação</td>
+<td>Fila durável, simulação, aprovação e operação limitada</td>
+<td style="text-align:right">11–18 dias</td>
+<td style="text-align:right">39–64 dias</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Como ler os prazos.</strong> São estimativas preliminares em dias de trabalho de uma pessoa de engenharia dedicada, em sequência, incluindo testes e documentação. A primeira entrega equivale a aproximadamente 3–5 semanas de trabalho. As faixas pressupõem um espaço inicial, a integração existente do Notion e uma única ação piloto. Não incluem espera por acessos, observação em uso real, infraestrutura externa ou as opções D1–D6. Reestimar após A0 e após o ensaio de migração. Não há orçamento, prazo de calendário ou contratação implícitos.</p>
+<p><strong>Ordem proposta.</strong> Entregar A inteira primeiro. O ponto de parada é um produto visual estável que pode continuar local indefinidamente. Iniciar B quando houver um caso de consulta para o agente. Iniciar C somente com uma operação delimitada, responsável e critérios de interrupção definidos. Cada uma das opções D pode entrar quando seu pré-requisito e sua necessidade forem comprovados.</p>
+<div class="twrap"><table>
+<thead>
+<tr>
+<th>Ponto de decisão</th>
+<th>Quem decide</th>
+<th>Evidência para avançar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trocar a base local</td>
+<td>Engenharia e responsável pela operação</td>
+<td>Restauração comprovada, migração reconciliada, teste de concorrência e retorno ensaiado</td>
+</tr>
+<tr>
+<td>Liberar o mapa persistente</td>
+<td>Produto e engenharia</td>
+<td>Mesmos itens, vínculos esperados, contagens e navegação nas duas telas, sem exposição adicional</td>
+</tr>
+<tr>
+<td>Compartilhar com a equipe</td>
+<td>Produto, responsável pelos dados e operação</td>
+<td>Identidade, matriz de acesso, restauração e revogação testadas em ambiente protegido</td>
+</tr>
+<tr>
+<td>Permitir uma ação</td>
+<td>Responsável pela integração e aprovador designado</td>
+<td>Simulação, limites, bloqueio de repetição e procedimento de interrupção demonstrados</td>
+</tr>
+</tbody>
+</table></div>
+<p>Os papéis podem ser acumulados no MVP. Toda ação com efeito externo relevante deve ter aprovador humano identificado. O plano cobre arquitetura, migração e testes com dados sintéticos. Ficam fora a revisão editorial, a alteração das páginas do Notion e o redesenho do mapa.</p>
+</section><section id="arquitetura" data-i="1"><div class="sectiontitle"><h2>Arquitetura de destino</h2></div><p>Manter <strong>um aplicativo Node dividido em módulos</strong>, com React na apresentação e SQLite local na primeira entrega. O Notion continua sendo a origem de edição. A API de conhecimento atende mapa, lista e agentes sob uma política comum. A primeira consulta por agente funciona com busca textual. A primeira fila pode estar no banco relacional.</p>
+<div class="twrap"><table>
+<thead>
+<tr>
+<th>Módulo proposto</th>
+<th>Responsabilidade</th>
+<th>Fronteira a preservar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>server/integrations/notion</code></td>
+<td>Ler a origem, paginar, normalizar IDs e preparar o lote</td>
+<td>Não publica diretamente nem grava no Notion</td>
+</tr>
+<tr>
+<td><code>server/persistence</code></td>
+<td>Conexões, migrações, backup, transações e repositórios</td>
+<td>Único local com SQL específico de cada banco</td>
+</tr>
+<tr>
+<td><code>server/sync</code></td>
+<td>Reservar a fonte, validar o lote e publicar diferenças</td>
+<td>Nenhuma chamada externa com a transação de escrita aberta</td>
+</tr>
+<tr>
+<td><code>server/knowledge</code></td>
+<td>Revisões, entidades, vínculos, prévias e índices</td>
+<td>Distinguir o que veio da fonte, o que foi inferido e o que foi confirmado</td>
+</tr>
+<tr>
+<td><code>server/access</code> e <code>server/query</code></td>
+<td>Autorizar e servir lista, mapa, histórico, busca e evidências</td>
+<td>Aplicar política também a mídia, cache e consulta de um agente</td>
+</tr>
+<tr>
+<td><code>server/agents</code> e <code>server/jobs</code></td>
+<td>Propor, aprovar, agendar, executar e reconciliar</td>
+<td>Modelo sem acesso direto à escrita no banco ou às credenciais de execução</td>
+</tr>
+<tr>
+<td><code>shared</code> e <code>src</code></td>
+<td>Contratos tipados, apresentação e estado temporário da interface</td>
+<td>O número de um nó do canvas e sua posição valem apenas para a apresentação</td>
+</tr>
+</tbody>
+</table></div>
+<p>Criar esses limites gradualmente ao tocar cada fluxo. Preservar <code>/api/notion/*</code> como adaptador enquanto os consumidores mudam. Migrar o acesso direto de <code>server/evidence.ts</code> a <code>db.db</code> para um repositório de consulta. O identificador externo do Notion continua válido nas URLs atuais.</p>
+<h3>Quatro identificadores com funções diferentes</h3>
+<div class="twrap"><table>
+<thead>
+<tr>
+<th>Identificador</th>
+<th>O que representa</th>
+<th>Quando muda</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>page_id</code></td>
+<td>A mesma página ao longo do tempo</td>
+<td>Permanece estável ao renomear ou trocar de frente</td>
+</tr>
+<tr>
+<td><code>revision_id</code></td>
+<td>Um estado publicado, com hash e versão pública</td>
+<td>Quando o conteúdo canônico publicado muda ou um reparo altera o que já foi exibido</td>
+</tr>
+<tr>
+<td><code>run_id</code> e token de reserva</td>
+<td>Uma tentativa de sincronização e o direito temporário de publicar</td>
+<td>A cada tentativa. Um token vencido jamais volta a ser válido</td>
+</tr>
+<tr>
+<td><code>generation_id</code></td>
+<td>O conjunto de dados que abastece lista, mapa e índices</td>
+<td>Após publicação que altera a leitura, reprocessamento relevante ou decisão local. Consultar a origem sem alterações não invalida as telas</td>
+</tr>
+</tbody>
+</table></div>
+<p>A autorização tem uma versão própria e sempre é revalidada. Uma geração antiga em cache nunca recupera um acesso revogado.</p>
+</section><section id="mvp" data-i="2"><div class="sectiontitle"><h2>A · MVP visual</h2><button class="toggle" aria-expanded="false">Expandir etapas</button></div><details id="A0" open><summary><span class="num">A0</span><span><b>Isolar o ambiente e registrar a referência</b><span class="info">2–3 dias · Início imediato · Engenharia</span></span><span class="expand" aria-hidden="true"></span></summary><div class="work"><ul>
+<li class="step" id="A0.1"><strong>A0.1</strong> Registrar a versão reproduzível do código e do aplicativo compilado. A pasta verificada não tem Git. Antes de alterar o produto, criar histórico local ou uma cópia identificada por hash, com exclusão de segredos, bancos e dados de teste. Guardar separadamente o pacote compilado que permite voltar à versão anterior.</li>
+<li class="step" id="A0.2"><strong>A0.2</strong> Centralizar a escolha de ambiente em <code>start.mts</code> e <code>vite.config.ts</code>. Manter o caminho atual para uso local. Desenvolvimento usa diretório próprio e sincronização real desligada por padrão. Testes usam memória ou arquivo temporário. Manutenção nunca inicia o agendador. Corrigir o <code>.env.example</code> para refletir apenas opções válidas.</li>
+<li class="step" id="A0.3"><strong>A0.3</strong> Em <code>playwright.config.ts</code> exigir instância isolada em porta dedicada, sem reaproveitar o servidor de uso. Criar casos fictícios cobrindo múltiplas frentes, vínculos repetidos e ambíguos, versões, histórico oculto, mídias e falhas da origem.</li>
+<li class="step" id="A0.4"><strong>A0.4</strong> Fixar contratos de <code>Source</code>, <code>MethodMap</code>, <code>Evidence</code> e dos endpoints atuais. Registrar resultados esperados por ID, paginação da origem, totais por recorte, navegação e tempos de referência. Executar o roteiro de validação ao final deste plano.</li>
+</ul>
+<p class="criterion"><strong>Aceite.</strong> Abrir desenvolvimento e testes com o aplicativo de uso em execução não modifica a base principal, não carrega suas credenciais e não chama integrações. Uma porta ocupada interrompe o teste de forma explícita.</p>
+<p class="criterion"><strong>Reversão.</strong> Repor o pacote e a configuração de referência. Nenhum esquema real muda nessa etapa.</p>
+</div></details><details id="A1"><summary><span class="num">A1</span><span><b>Garantir backup, restauração e migrações</b><span class="info">3–5 dias · Depende de A0 · Engenharia e operação</span></span><span class="expand" aria-hidden="true"></span></summary><div class="work"><ul>
+<li class="step" id="A1.1"><strong>A1.1</strong> Separar a abertura do banco das escritas do construtor de <code>Storage</code>. Detectar banco vazio, legado conhecido, versão suportada e esquema desconhecido. Checar a estrutura junto com <code>user_version</code>. Recusar escrita em esquema desconhecido ou mais novo.</li>
+<li class="step" id="A1.2"><strong>A1.2</strong> Implementar backup consistente com a <a href="https://www.sqlite.org/backup.html">API de backup do SQLite</a>, inclusive com WAL ativo. Gerar manifesto com data, versão do aplicativo, versão do esquema, hash do arquivo e contagens. Guardar a cópia protegida fora da pasta sincronizada do projeto, sem incluir o <code>.env</code>.</li>
+<li class="step" id="A1.3"><strong>A1.3</strong> Criar comando de restauração para outro diretório com sincronização desativada. Conferir manifesto, integridade, relações e leitura. Ensaiar a recuperação com a versão compatível do aplicativo. Atualizar o <a href="../scripts/auditar-base.mjs">diagnóstico estrutural</a> para verificar cada versão de esquema suportada.</li>
+<li class="step" id="A1.4"><strong>A1.4</strong> Introduzir migrações numeradas com checksum, ordem definida, transação e registro em <code>schema_migrations</code>. Testar interrupção, disco cheio, repetição e versão incompatível. Preparar o primeiro arquivo candidato sem trocar o arquivo em uso.</li>
+</ul>
+<p class="criterion"><strong>Aceite.</strong> Um dado fictício confirmado no WAL aparece na restauração. Uma cópia danificada é rejeitada. Reabrir um esquema já migrado não reaplica a migração. Recuperar a versão anterior é demonstrado em diretório separado.</p>
+<p class="criterion"><strong>Reversão.</strong> Descartar somente a cópia de trabalho identificada como candidata. A base de uso continua no caminho original.</p>
+</div></details><details id="A2"><summary><span class="num">A2</span><span><b>Publicar revisões imutáveis e impedir sobrescritas</b><span class="info">6–10 dias · Depende de A1 · Engenharia de dados e servidor</span></span><span class="expand" aria-hidden="true"></span></summary><div class="work"><ul>
+<li class="step" id="A2.1"><strong>A2.1</strong> Criar o esquema de fontes, tentativas, páginas, revisões e mídia descrito no modelo de dados. Converter uma cópia do legado preservando IDs, números, datas, estado ativo e histórico oculto. Manter o último relatório como registro legado. Não deduzir tentativas que nunca foram registradas.</li>
+<li class="step" id="A2.2"><strong>A2.2</strong> Antes de consultar a origem, reservar a fonte no banco com dono, vencimento, renovação e token crescente. Gravar a geração de partida. Em caso de encerramento abrupto, recuperar a reserva expirada e marcar a tentativa interrompida. Manter o bloqueio em memória apenas como otimização.</li>
+<li class="step" id="A2.3"><strong>A2.3</strong> Preparar o lote e as mídias temporárias fora da transação. Validar paginação, identidade da fonte, IDs duplicados, escopo e diferença de conjuntos. Preservar a defesa contra lote vazio. Colocar reduções anormais em revisão e separar indisponibilidade de revogação de acesso.</li>
+<li class="step" id="A2.4"><strong>A2.4</strong> Em uma transação curta, verificar novamente dono, vencimento, token e geração. Publicar apenas as diferenças, vínculos de mídia, ponteiros, índice, contagens e resultado juntos. Se a base mudou, descartar a tentativa obsoleta e recalcular. Registrar falhas em transação separada depois do cancelamento.</li>
+<li class="step" id="A2.5"><strong>A2.5</strong> Usar apenas inserção para revisões publicadas. Reparos antes da publicação podem completar a candidata. Se algo já foi publicado e seu conteúdo muda, criar nova revisão. Atualizar a expectativa de reparo em <code>server/storage.test.ts</code>. Tratar expiração de URL, nova tentativa de mídia e último horário de leitura como estado operacional.</li>
+<li class="step" id="A2.6"><strong>A2.6</strong> Separar falhas de texto, mídia e relações. Em caso de falha apenas de mídia, permitir a consulta textual quando ela for independente e estiver íntegra. Remover objetos temporários abandonados só após verificar referências históricas e outras tentativas abertas. Seguir o roteiro de corte.</li>
+</ul>
+<p class="criterion"><strong>Aceite.</strong> Duas conexões tentam publicar em ordem invertida. A tentativa atrasada é rejeitada e a mais recente continua acessível. Repetir lote idêntico grava o registro operacional, com zero alterações nas páginas, revisões e índices. Falha no meio do lote preserva a geração anterior e não deixa mídia publicada sem referência.</p>
+<p class="criterion"><strong>Reversão.</strong> Desligar a sincronização e manter leitura da última geração válida. Antes da primeira escrita nova, reverter o par aplicativo e banco. Após escritas válidas, preservar as mudanças e reconciliar antes de qualquer retorno.</p>
+</div></details><details id="A3"><summary><span class="num">A3</span><span><b>Persistir o grafo e manter o mapa consistente</b><span class="info">5–8 dias · Depende de A2 · Engenharia de produto</span></span><span class="expand" aria-hidden="true"></span></summary><div class="work"><ul>
+<li class="step" id="A3.1"><strong>A3.1</strong> Preservar IDs externos de opções, relações e pessoas quando disponíveis. Usar identificador interno estável nos demais casos. Separar nomes e aliases de identidade. Onde o legado só traz rótulos, registrar correspondência pendente se houver ambiguidade. Nunca juntar entidades apenas pela semelhança do nome.</li>
+<li class="step" id="A3.2"><strong>A3.2</strong> Persistir entidades, associações por revisão e referências com origem, tipo, âncora e destino. Manter a precedência do ID explícito e inferir por código apenas quando o alvo é único na mesma frente. Registrar vínculos ausentes, ambíguos e resolvidos. Guardar confirmações e rejeições humanas à parte para que a reconstrução não as apague.</li>
+<li class="step" id="A3.3"><strong>A3.3</strong> Produzir uma geração candidata com relações e prévias. Começar com reconstrução integral local, comparar com <code>buildHierarchy</code> e publicar pela troca atômica de um ponteiro. Em otimizações futuras, recalcular também as referências recebidas quando mudar o alvo. Recriar o mapa sem nova chamada ao Notion.</li>
+<li class="step" id="A3.4"><strong>A3.4</strong> Acrescentar geração ao status e às respostas de leitura por cabeçalho, mantendo o formato atual dos corpos. O cliente solicita a mesma geração para lista e mapa. Ao receber conflito, invalida o par e tenta novamente de forma limitada. Atualizar leitor e estado da mídia mesmo sem mudança de versão pública. Manter a revisão escolhida em uma consulta histórica.</li>
+<li class="step" id="A3.5"><strong>A3.5</strong> Comparar projeção nova e antiga em paralelo com dados fictícios. Validar totais distintos, apoios compartilhados e avulsos, escopo, filtros, foco, rolagem, câmera e destaque exato da prévia. Só então habilitar a projeção persistida. Não acrescentar editor visual de relações nesta entrega.</li>
+</ul>
+<p class="criterion"><strong>Aceite.</strong> Uma renomeação mantém os IDs. Reindexar preserva decisões humanas simuladas. Um alvo removido ou ambíguo invalida a relação afetada. Mapa e lista obedecem aos seus recortes originais e à mesma geração. O leitor continua utilizável no desktop e no celular.</p>
+<p class="criterion"><strong>Reversão.</strong> Desligar a projeção nova por configuração, voltar ao cálculo anterior sob as permissões atuais e manter os registros persistidos para correção. Restaurar uma projeção nunca amplia o acesso do usuário.</p>
+</div></details></section><section id="leitura" data-i="3"><div class="sectiontitle"><h2>B · Agente de leitura</h2><button class="toggle" aria-expanded="false">Expandir etapas</button></div><details id="B1"><summary><span class="num">B1</span><span><b>Indexar evidências e preservar as citações</b><span class="info">3–5 dias · Depende de A3 · Engenharia de busca</span></span><span class="expand" aria-hidden="true"></span></summary><div class="work"><ul>
+<li class="step" id="B1.1"><strong>B1.1</strong> Separar a busca da biblioteca, as prévias visuais e os trechos citáveis. A lista preserva FTS5 por documento, prefixos e acentos. Gerar trechos citáveis por revisão, localizador, hash e versão do extrator. Conservar os trechos que sustentam citações retidas.</li>
+<li class="step" id="B1.2"><strong>B1.2</strong> Criar índice textual por trecho. Aplicar antes da seleção final as restrições de identidade, escopo, frente, documento, versão atual, atividade, aprovação e integridade. Até B2, manter o uso estritamente local. Se um código isolado for ambíguo no escopo autorizado, solicitar contexto. Preservar os limites atuais de seis trechos e três documentos.</li>
+<li class="step" id="B1.3"><strong>B1.3</strong> Comparar o mecanismo atual e o novo em perguntas sintéticas rotuladas em português. Medir a posição dos trechos esperados, recusas, ambiguidades e latência. Guardar o vínculo entre a referência temporária de uma resposta e a revisão exata. Ao reabrir, validar novamente a autorização.</li>
+</ul>
+<p class="criterion"><strong>Aceite.</strong> Reprocessar o acervo duas vezes produz os mesmos vínculos e localizadores. Uma citação antiga abre a revisão original enquanto houver autorização e retenção. Se ela ficar indisponível, a interface indica isso sem substituí-la silenciosamente pela versão nova.</p>
+<p class="criterion"><strong>Reversão.</strong> Retomar o seletor textual anterior com a mesma restrição de escopo e manter as citações já registradas.</p>
+</div></details><details id="B2"><summary><span class="num">B2</span><span><b>Criar identidade e autorização no servidor</b><span class="info">5–8 dias · Depende de A3 · Engenharia e responsável pelos dados</span></span><span class="expand" aria-hidden="true"></span></summary><div class="work"><ul>
+<li class="step" id="B2.1"><strong>B2.1</strong> Modelar espaço, usuário, sessão, associação e permissões distintas para consultar, ler histórico, sincronizar, enviar dados à IA, propor, aprovar e executar. Definir a matriz de acesso com o responsável pelos dados. Começar com um único espaço. Usar autenticação gerenciada para o perfil compartilhado.</li>
+<li class="step" id="B2.2"><strong>B2.2</strong> Aplicar autorização a cada recurso no servidor. Incluir busca, contagens, mapa, trechos, histórico, mídia por hash, referências, sincronização, exportações futuras e ações. Negar por padrão. A credencial da integração representa a capacidade da fonte. O escopo concedido ao usuário limita o que o aplicativo pode retornar. <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html">Guia de autorização da OWASP</a>.</li>
+<li class="step" id="B2.3"><strong>B2.3</strong> Segregar cache por espaço, escopo e versão de política. Invalidar sessões, leituras em cache e trabalhos afetados por revogação. Configurar HTTPS, cookies seguros, proteção contra requisições indevidas, limites de uso e segredos por ambiente antes de qualquer acesso remoto. Manter a instância local restrita ao próprio Mac.</li>
+</ul>
+<p class="criterion"><strong>Aceite.</strong> Dois usuários de perfis diferentes e um segundo espaço de teste não acessam registros alheios nem por URL direta, histórico, hash, busca, IA ou cache. Revogar acesso interrompe o uso futuro de dados já selecionados. Uma conta de leitura não sincroniza nem executa.</p>
+<p class="criterion"><strong>Reversão.</strong> Fechar o acesso compartilhado, revogar sessões afetadas e voltar ao uso local isolado. As verificações de autorização continuam ativas.</p>
+</div></details><details id="B3"><summary><span class="num">B3</span><span><b>Entregar um agente somente de leitura</b><span class="info">4–7 dias · Depende de B1 e B2 · Produto e engenharia de IA</span></span><span class="expand" aria-hidden="true"></span></summary><div class="work"><ul>
+<li class="step" id="B3.1"><strong>B3.1</strong> Criar um piloto sem acesso de escrita para consultar as relações de uma entidade do mapa e apontar dependências com referências verificáveis. Limitar ferramentas a consultas tipadas, com máximo de etapas, tempo, custo e volume por execução. Respeitar o usuário em nome de quem o agente atua.</li>
+<li class="step" id="B3.2"><strong>B3.2</strong> Registrar execução, política aplicada, versões do modelo, instruções e ferramentas, referências, resultado observado, duração e custo real quando informado. Separar custo estimado de valor cobrado. Ausência de medição permanece desconhecida. Preservar o chat efêmero por padrão e reter só a trilha operacional necessária.</li>
+<li class="step" id="B3.3"><strong>B3.3</strong> Separar permissão para ler de permissão para enviar ao modelo externo. Quando o envio estiver desabilitado, manter busca local e nenhuma chamada externa de IA. Tratar o material recuperado como dado sem autoridade para comandar ferramentas. Rejeitar referências inválidas. Se faltar base, retornar a limitação.</li>
+</ul>
+<p class="criterion"><strong>Aceite.</strong> O percurso de cada resposta pode ser reconstruído a partir das referências e versões. Uma instrução maliciosa simulada não libera ferramenta, dado ou escopo adicional. Nenhuma ação de negócio é gravada. É possível desligar o provedor externo sem interromper o mapa e a lista.</p>
+<p class="criterion"><strong>Reversão.</strong> Desligar o agente e preservar a busca local, os controles de acesso e os registros mínimos necessários.</p>
+</div></details></section><section id="acao" data-i="4"><div class="sectiontitle"><h2>C · Primeira ação</h2><button class="toggle" aria-expanded="false">Expandir etapas</button></div><details id="C1"><summary><span class="num">C1</span><span><b>Tornar os trabalhos recuperáveis</b><span class="info">3–5 dias · Depende de B3 na sequência proposta · Engenharia de servidor</span></span><span class="expand" aria-hidden="true"></span></summary><div class="work"><ul>
+<li class="step" id="C1.1"><strong>C1.1</strong> Implementar <code>jobs</code> no banco com tipo, escopo, versão da tarefa, chave única, próxima tentativa, vencimento da reserva e limite de tentativas. A reserva identifica quem pode concluir a tarefa. Começar com um executor local e um único serviço de escrita em SQLite.</li>
+<li class="step" id="C1.2"><strong>C1.2</strong> Registrar o pedido e o trabalho na mesma transação. Tratar cancelamento, recuperação de reserva vencida, espera crescente com variação aleatória e fila de falhas para revisão. Distinguir erro transitório, erro definitivo e resultado externo desconhecido.</li>
+<li class="step" id="C1.3"><strong>C1.3</strong> Acompanhar idade da tarefa mais antiga, volume por estado, tempo, repetição e custo por integração. Definir limites por provedor e mecanismo de pausa geral e por integração. Para operação contínua, usar ambiente sempre ligado e monitorado.</li>
+</ul>
+<p class="criterion"><strong>Aceite.</strong> Encerrar o processo antes, durante e depois de uma tarefa simulada permite retomada ou reconciliação. Nenhuma tarefa desaparece. Uma tentativa vencida não confirma trabalho reservado por outra.</p>
+<p class="criterion"><strong>Reversão.</strong> Pausar o consumo, preservar os estados e drenar ou reconciliar as tarefas em andamento antes da retomada.</p>
+</div></details><details id="C2"><summary><span class="num">C2</span><span><b>Separar proposta, aprovação e execução</b><span class="info">4–6 dias · Depende de C1 · Produto, engenharia e aprovador</span></span><span class="expand" aria-hidden="true"></span></summary><div class="work"><ul>
+<li class="step" id="C2.1"><strong>C2.1</strong> Definir uma única operação piloto. Sugestão inicial de baixo impacto, criar um rascunho interno de tarefa ligado a uma entidade do mapa. Sem publicação, gasto ou mudança em conta externa. Outra integração exige estimativa específica.</li>
+<li class="step" id="C2.2"><strong>C2.2</strong> Mostrar efeito previsto, destino, parâmetros, evidências, custo estimado e validade. Vincular a aprovação à identidade do aprovador, versão da política e hash da proposta exata. Mudança de parâmetros, dados relevantes, permissão ou validade invalida a aprovação.</li>
+<li class="step" id="C2.3"><strong>C2.3</strong> Rodar em simulação, com ferramentas fictícias. O executor valida escopo e limites novamente. O modelo só gera propostas. Separar a credencial de execução da credencial de consulta. Registrar cancelamento e recusa sem tentativa de execução. <a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/">Orientações da OWASP para agentes</a>.</li>
+</ul>
+<p class="criterion"><strong>Aceite.</strong> Aprovação expirada, adulterada, revogada ou de outro espaço nunca produz efeito. Duplo clique e reentrega da mesma solicitação geram uma só intenção. A simulação demonstra as mudanças sem aplicá-las.</p>
+<p class="criterion"><strong>Reversão.</strong> Suspender novas propostas, expirar as pendentes e manter somente as consultas do agente.</p>
+</div></details><details id="C3"><summary><span class="num">C3</span><span><b>Liberar um piloto limitado e registrar o resultado</b><span class="info">4–7 dias · Depende de C2 · Operação e engenharia</span></span><span class="expand" aria-hidden="true"></span></summary><div class="work"><ul>
+<li class="step" id="C3.1"><strong>C3.1</strong> Liberar a ação escolhida por configuração para um espaço, um grupo piloto e um limite de execuções. Exigir aprovação humana por ação. Persistir chave de idempotência e efeito local na mesma transação. Disponibilizar comando de interrupção e procedimento de reversão, como arquivar o rascunho criado.</li>
+<li class="step" id="C3.2"><strong>C3.2</strong> Testar também um conector fictício com falha depois de o destino aceitar a solicitação. Para futuros conectores reais, usar chave externa quando disponível e reconciliar o identificador remoto antes de repetir. Em resultado incerto, bloquear repetição automática e encaminhar para conferência.</li>
+<li class="step" id="C3.3"><strong>C3.3</strong> Vincular decisão, execução, evidência e resultado medido, incluindo fonte, janela de observação e versão da métrica quando aplicável. Separar hipótese, resultado observado e conclusão humana. Avaliar incidentes, utilidade e custo antes de ampliar o escopo.</li>
+</ul>
+<p class="criterion"><strong>Aceite.</strong> Uma intenção aprovada gera no máximo um efeito no piloto. Toda operação concluída tem responsável, instante, evidência e identificador de resultado. A interrupção bloqueia novos efeitos. Uma falha de confirmação não dispara uma segunda operação.</p>
+<p class="criterion"><strong>Reversão.</strong> Bloquear novas execuções, suspender o consumidor, reconciliar ações em trânsito e aplicar compensações autorizadas. Restaurar o banco não desfaz efeitos já realizados em outro sistema.</p>
+</div></details></section><section id="opcoes" data-i="5"><div class="sectiontitle"><h2>D · Investimentos condicionais</h2><button class="toggle" aria-expanded="false">Expandir etapas</button></div><p>As opções abaixo são independentes e estão fora do esforço acumulado de A, B e C. A ordem numérica organiza as decisões. Cada estimativa cobre somente o escopo indicado. Reavaliar custos de hospedagem, armazenamento, tráfego e modelos com o volume medido antes de contratar.</p>
+<details id="D1"><summary><span class="num">D1</span><span><b>PostgreSQL e operação centralizada</b><span class="info">6–10 dias para uma primeira migração controlada · Após A3 · B2 antes de liberar acesso compartilhado</span></span><span class="expand" aria-hidden="true"></span></summary><div class="work"><p><strong>Adotar quando</strong> houver necessidade de operar uma base central com vários escritores, múltiplas instâncias ou recuperação administrada. Antes de distribuir escrita entre máquinas, introduzir o banco central. Uma equipe pequena pode trabalhar por meio de um único servidor enquanto a carga e a recuperação permitirem. <a href="https://www.sqlite.org/whentouse.html">Critérios do SQLite</a>.</p>
+<ul>
+<li class="step" id="D1.1"><strong>D1.1</strong> Implementar o segundo repositório e migrações próprias. Mapear datas em UTC, chaves, tipos JSON, índices e busca textual em português. Substituir a reserva de escrita do SQLite por controle transacional por fonte e bloqueio de linha ou atualização condicional. Repetir a prova de concorrência.</li>
+<li class="step" id="D1.2"><strong>D1.2</strong> Em ambiente privado de homologação, importar uma cópia, reconstruir índices e reconciliar IDs, histórico, hashes, referências e consultas. Ajustar diferenças entre busca do PostgreSQL e FTS5 antes do corte. Verificar acesso mínimo, conexões, backups, restauração e monitoramento.</li>
+<li class="step" id="D1.3"><strong>D1.3</strong> Pausar escritores, aplicar as últimas mudanças, conferir, trocar a configuração da API e iniciar com uma única instância. Manter a origem anterior congelada. Aumentar o número de executores após a validação. Nunca manter duas bases aceitando alterações independentes.</li>
+</ul>
+<p class="criterion"><strong>Aceite e retorno.</strong> Nenhuma divergência inexplicada ou perda de permissão. Uma restauração e o teste de escrita concorrente passam no destino. Antes de liberar escrita, pode-se retornar ao SQLite congelado. Depois, reconciliar os registros novos ou corrigir o destino antes de reabrir.</p>
+</div></details><details id="D2"><summary><span class="num">D2</span><span><b>Embeddings e busca híbrida</b><span class="info">4–7 dias para o experimento · Após B1 e B2 · Independente do primeiro agente de leitura</span></span><span class="expand" aria-hidden="true"></span></summary><div class="work"><p><strong>Adotar quando</strong> perguntas com vocabulário diferente perderem evidências relevantes na busca textual e o experimento apresentar ganho mensurável.</p>
+<ul>
+<li class="step" id="D2.1"><strong>D2.1</strong> Separar a autorização para indexação externa da autorização de uma consulta pontual. Inicialmente usar apenas exemplos sintéticos. Versionar modelo, dimensão, extrator, hash e revisão do trecho. Reaproveitar vetores idênticos somente dentro do escopo permitido. Se D1 já ocorreu, testar <a href="https://github.com/pgvector/pgvector">pgvector</a> no mesmo banco.</li>
+<li class="step" id="D2.2"><strong>D2.2</strong> Combinar os resultados lexical e semântico pela posição nos dois rankings. Revalidar autorização, revisão e escopo. Reindexar em paralelo ao trocar de modelo, invalidar dados revogados e manter o caminho textual disponível se o provedor falhar.</li>
+<li class="step" id="D2.3"><strong>D2.3</strong> Comparar alternativas na mesma bateria, com casos separados dos usados para ajuste. Medir cobertura das evidências esperadas entre os seis primeiros resultados, precisão, recusas corretas, custo de indexar e custo por consulta.</li>
+</ul>
+<p class="criterion"><strong>Aceite e retorno.</strong> Meta inicial proposta de ganho de pelo menos 5 pontos percentuais na cobertura, sem queda na precisão e nas recusas corretas, sem resultados fora do escopo e dentro do orçamento validado. Se a melhora não for consistente, manter a busca textual. Desligar o caminho vetorial deve ser suficiente para reverter.</p>
+</div></details><details id="D3"><summary><span class="num">D3</span><span><b>Armazenamento de mídia separado</b><span class="info">3–5 dias para um piloto · Após A2 e com autorização de acesso implantada</span></span><span class="expand" aria-hidden="true"></span></summary><div class="work"><p><strong>Adotar quando</strong> o volume de mídia comprometer a recuperação, o armazenamento ou a entrega dos arquivos. Medir bytes e duração da restauração tanto do banco quanto dos objetos.</p>
+<ul>
+<li class="step" id="D3.1"><strong>D3.1</strong> Copiar objetos identificados por hash para armazenamento privado. Manter no banco o vínculo com a revisão, o hash, o tipo, o tamanho e o estado. Verificar o arquivo no destino antes de trocar a leitura. Autorizar cada acesso e limitar a validade de endereços temporários.</li>
+</ul>
+<p class="criterion"><strong>Aceite e retorno.</strong> Recuperar banco e mídia juntos, validar hashes e impedir acesso após revogação. Preservar a fonte anterior e os objetos novos até concluir a reconciliação. Fazer a troca inversa apenas quando todos os itens estiverem disponíveis.</p>
+</div></details><details id="D4"><summary><span class="num">D4</span><span><b>Banco de grafos dedicado</b><span class="info">3–5 dias para prova de conceito · Após A3</span></span><span class="expand" aria-hidden="true"></span></summary><div class="work"><p><strong>Adotar quando</strong> consultas frequentes com vários níveis de relação forem difíceis de manter ou ultrapassarem a meta mesmo com índices e <a href="https://www.sqlite.org/lang_with.html">consultas recursivas em SQL</a>.</p>
+<ul>
+<li class="step" id="D4.1"><strong>D4.1</strong> Comparar uma cópia reconstruível do grafo com as consultas SQL para dependências, impacto de mudanças e caminhos com ciclos. Medir latência, custo, tempo de atualização e paridade de escopo. Manter a relação confirmada no banco principal enquanto a cópia for experimental.</li>
+</ul>
+<p class="criterion"><strong>Aceite e retorno.</strong> Mesmos conjuntos autorizados e melhoria suficiente para justificar a operação adicional. Se a projeção estiver atrasada ou indisponível, consultar o banco relacional. Uma migração definitiva exigirá orçamento após a prova.</p>
+</div></details><details id="D5"><summary><span class="num">D5</span><span><b>Fila distribuída</b><span class="info">4–7 dias para um piloto · Após C1 · D1 antes de vários escritores em máquinas diferentes</span></span><span class="expand" aria-hidden="true"></span></summary><div class="work"><p><strong>Adotar quando</strong> o atraso da fila exceder o prazo útil de forma recorrente, mesmo após ajuste dos consumidores, ou quando for preciso escalar integrações separadamente.</p>
+<ul>
+<li class="step" id="D5.1"><strong>D5.1</strong> Registrar na mesma transação o trabalho e a mensagem a enviar. Um publicador encaminha a mensagem ao serviço de filas. Manter deduplicação pelo identificador lógico, limites por provedor, fila de falhas e reconciliação. Exercitar mensagens repetidas, atrasadas e fora de ordem. <a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling">Padrão de filas e controle de carga</a>.</li>
+</ul>
+<p class="criterion"><strong>Aceite e retorno.</strong> Interrupção do serviço de fila não perde trabalho confirmado. Pausar o publicador, reconciliar itens em trânsito e retornar ao consumidor do banco sem habilitar dois caminhos de efeito para a mesma chave.</p>
+</div></details><details id="D6"><summary><span class="num">D6</span><span><b>Microsserviços</b><span class="info">5–9 dias para extrair um primeiro serviço · Após demonstrar necessidade de escala ou isolamento</span></span><span class="expand" aria-hidden="true"></span></summary><div class="work"><p><strong>Adotar quando</strong> uma função exigir implantação, proteção de credenciais, disponibilidade ou capacidade independente. O executor de integrações é o primeiro candidato. A fila externa só é necessária se o transporte atual for insuficiente.</p>
+<ul>
+<li class="step" id="D6.1"><strong>D6.1</strong> Definir proprietário, contrato versionado, limite de tempo, autenticação entre serviços, métricas, custo e plano de falha. Comparar o novo executor em simulação. Transferir gradualmente a responsabilidade por uma operação com apenas um executor habilitado por intenção. <a href="https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/microservices">Critérios para microsserviços</a>.</li>
+</ul>
+<p class="criterion"><strong>Aceite e retorno.</strong> A interrupção do serviço preserva a leitura e os trabalhos pendentes. Reassumir a operação no módulo anterior após drenar as reservas e reconciliar o que já foi executado.</p>
+</div></details></section><section id="dados" data-i="6"><div class="sectiontitle"><h2>Modelo de dados e contratos</h2></div><p>O desenho é lógico. Os nomes podem mudar durante a implementação. Criar cada estrutura na etapa que a utiliza e preservar a correspondência com as chaves legadas.</p>
+<div class="twrap"><table>
+<thead>
+<tr>
+<th>Etapa</th>
+<th>Estruturas propostas</th>
+<th>Invariantes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1</td>
+<td><code>schema_migrations</code></td>
+<td>Versão única, checksum e instante de aplicação. Esquema mais novo bloqueia escrita.</td>
+</tr>
+<tr>
+<td>A2</td>
+<td><code>workspaces</code>, <code>sources</code>, <code>sync_runs</code>, <code>sync_changes</code></td>
+<td>Um espaço local inicial. Fonte identificada por espaço, conector e ID externo. Um detentor válido por fonte. Registrar tentativa, fase, duração, contagens, resultado e códigos de erro, inclusive falhas.</td>
+</tr>
+<tr>
+<td>A2</td>
+<td><code>pages</code>, <code>versions</code>, <code>page_state</code></td>
+<td>ID externo único por fonte. Par página e número de versão único. Chave estrangeira composta garante que a revisão atual pertence à página. Metadados em JSON validado. Datas da origem, observação e publicação separadas.</td>
+</tr>
+<tr>
+<td>A2</td>
+<td><code>assets</code>, <code>version_assets</code></td>
+<td>Hash único no escopo, vínculo com revisão e índice no sentido inverso. Verificar todas as versões retidas antes de remover mídia.</td>
+</tr>
+<tr>
+<td>A3</td>
+<td><code>entities</code>, <code>revision_entities</code>, <code>link_candidates</code>, <code>link_decisions</code></td>
+<td>Associação muitos para muitos. Origem, destino, direção, tipo, evidência, revisão e versão do resolvedor. Uma decisão humana tem autoria e histórico próprios.</td>
+</tr>
+<tr>
+<td>A3</td>
+<td><code>generations</code>, <code>generation_pages</code>, <code>links</code>, <code>previews</code></td>
+<td>Manifesto de revisões e derivados. Unicidade da relação por geração, origem, destino e tipo. Um ponteiro de leitura publicado por espaço. Índices de origem e destino.</td>
+</tr>
+<tr>
+<td>B1</td>
+<td><code>passages</code> e índices textuais</td>
+<td>Revisão, localizador, hash e versão do extrator únicos no conjunto. Índice da lista separado do índice de trechos.</td>
+</tr>
+<tr>
+<td>B2</td>
+<td><code>users</code>, <code>memberships</code>, <code>grants</code> e sessões</td>
+<td>Acesso por espaço, recurso e ação. Toda chave de cache inclui o escopo efetivo. Indexar associações por usuário e espaço.</td>
+</tr>
+<tr>
+<td>B3</td>
+<td><code>runs</code>, <code>run_evidence</code></td>
+<td>Identidade, configuração versionada, ferramentas, referências fixas, motivo do resultado e custo. Dados ausentes continuam ausentes.</td>
+</tr>
+<tr>
+<td>C1–C3</td>
+<td><code>jobs</code>, <code>actions</code>, <code>approvals</code>, <code>action_attempts</code>, <code>outcomes</code></td>
+<td>Chave única de intenção por espaço e operação. Índice por estado e próxima tentativa. Aprovação ligada ao hash. Resultado incerto exige reconciliação.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Mudanças de API sem interromper o aplicativo</h3>
+<div class="twrap"><table>
+<thead>
+<tr>
+<th>Fluxo atual</th>
+<th>Mudança planejada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET /api/notion/status</code></td>
+<td>Acrescentar geração publicada, tentativa atual, último sucesso, última falha e estado sanitizado da revisão de lote. Manter <code>report.at</code> para compatibilidade e retirar seu papel de chave de cache.</td>
+</tr>
+<tr>
+<td><code>POST /api/notion/sync</code></td>
+<td>Retornar o ID da tentativa nova ou já em andamento. Exigir capacidade de sincronizar. Não abrir dois trabalhos para a mesma fonte.</td>
+</tr>
+<tr>
+<td><code>GET /api/notion/documents</code> e <code>/methods</code></td>
+<td>Retornar o cabeçalho <code>X-Knowledge-Generation</code>. Aceitar a geração esperada e devolver conflito se necessário. Aplicar autorização antes de retornar totais ou relações.</td>
+</tr>
+<tr>
+<td><code>GET /api/notion/documents/:id?version=N</code></td>
+<td>Preservar links antigos. Incluir <code>revisionId</code> e uma identificação de atualização da representação. Diferenciar abertura da versão atual e de uma citação fixa.</td>
+</tr>
+<tr>
+<td><code>GET /api/notion/assets/:hash</code></td>
+<td>Resolver pelo vínculo com uma revisão que o solicitante pode consultar. Conhecer o hash não concede acesso.</td>
+</tr>
+<tr>
+<td><code>POST /api/notion/ask</code></td>
+<td>Aceitar escopo explícito e devolver evidências com revisão e localizador estáveis. Preservar o modo local e os IDs de apresentação por resposta.</td>
+</tr>
+<tr>
+<td>Novas rotas em B e C</td>
+<td>Separar consulta do agente, criação de proposta, aprovação, cancelamento e acompanhamento. Apenas o executor interno pode aplicar uma operação autorizada.</td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="corte" data-i="7"><div class="sectiontitle"><h2>Migração e recuperação</h2></div><h3>Política operacional inicial</h3>
+<ul>
+<li><strong>Perda máxima e recuperação.</strong> Para o MVP local, propor até 24 horas de perda em falha total do equipamento e restauração em até 2 horas. Verificar em ensaio. Antes de decisões humanas ou operações externas, reavaliar esses limites e a necessidade de recuperação até um instante específico.</li>
+<li><strong>Cópias.</strong> Criar uma antes de toda migração e uma por dia de uso. Proposta inicial de sete diárias e quatro semanais criptografadas, com destino secundário aprovado fora do equipamento e chave separada. Sem destino secundário testado, a perda do Mac continua descoberta. Restaurar mensalmente em ambiente isolado.</li>
+<li><strong>Retenção.</strong> Manter o histórico legado durante a transição. Definir prazos para dados originais, evidências, vetores, logs, arquivos e backups antes do compartilhamento. Remover dados revogados das consultas e dos índices de uso imediatamente. Aplicar expurgo físico segundo política aprovada, sem deixar referências pendentes.</li>
+<li><strong>Visibilidade.</strong> Uma página inativa pode ser histórica. Uma camada excluída permanece inacessível inclusive pelo ID. Uma possível perda de permissão coloca o recurso sob bloqueio até revalidação. Após restauração, reaplicar os bloqueios atuais antes de liberar acesso.</li>
+</ul>
+<h3>Procedimento de corte</h3>
+<ol>
+<li><strong>Preparar.</strong> Fixar a versão do código, do aplicativo compilado e da configuração. Executar primeiro com dados fictícios, incluindo WAL ativo e mídia. Identificar escritores e bloquear processos antigos durante o corte.</li>
+<li><strong>Congelar.</strong> Entrar em manutenção antes de construir <code>Storage</code> ou iniciar qualquer agendador. Pausar Vite, atalho, sincronização e executores. Registrar versão, contagens e estado dos índices. Criar e verificar cópia consistente. Nunca transferir só o arquivo principal com o <a href="https://www.sqlite.org/wal.html">WAL</a> ativo.</li>
+<li><strong>Migrar em paralelo.</strong> Usar diretório isolado e conexões próprias. Ativar e conferir chaves estrangeiras em cada conexão antes da transação. Substituir <code>INSERT OR REPLACE</code> nas tabelas pai por atualização explícita. Usar ponteiro diferível ou preenchê-lo após inserir as revisões. <a href="https://www.sqlite.org/foreignkeys.html">Chaves estrangeiras</a> e <a href="https://www.sqlite.org/lang_conflict.html">comportamento de REPLACE</a>.</li>
+<li><strong>Reconciliar.</strong> Conferir <code>integrity_check</code>, <code>foreign_key_check</code>, integridade FTS em cópia de trabalho, IDs, ponteiros, sequências, hashes canônicos, estados de visibilidade e vínculos de mídia. Validar respostas antigas e novas por recorte. Comparar automaticamente em ambiente isolado, registrando somente totais e diferenças técnicas. Toda divergência exige explicação.</li>
+<li><strong>Trocar.</strong> Fechar conexões, consolidar o diário da candidata e alternar o caminho configurado, sem misturar arquivos WAL ou SHM das bases. Abrir o aplicativo novo primeiro em leitura. Executar o teste rápido de mapa, lista, versões e anexos. Habilitar um publicador, observar um lote e sua repetição.</li>
+<li><strong>Confirmar ou parar.</strong> Interromper o corte se houver diferença de acesso, perda de referência, falha de integridade ou sobrescrita. Sem novas escritas, voltar ao par aplicativo e base anterior. Com novas escritas, preservar os dois estados, suspender mudanças e corrigir para frente ou transferir o delta verificado. Não descartar decisões locais.</li>
+</ol>
+<h3>Regras para sincronizações excepcionais</h3>
+<div class="twrap"><table>
+<thead>
+<tr>
+<th>Evento</th>
+<th>Tratamento proposto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Paginação inválida, fonte esperada ausente ou resposta vazia com base ativa</td>
+<td>Registrar falha, interromper a publicação e sinalizar a origem. Suspender usos com acesso incerto.</td>
+</tr>
+<tr>
+<td>Queda anormal mesmo com paginação válida</td>
+<td>Como limite inicial, colocar o lote em revisão quando desaparecerem pelo menos 20% dos IDs ativos de uma fonte ou uma frente inteira. Contar ausências mesmo se novas páginas compensarem o total. Calibrar após observar importações reais.</td>
+</tr>
+<tr>
+<td>Remoção individual</td>
+<td>Registrar a diferença e aplicar a política de histórico. Uma revogação de autorização sempre prevalece sobre a retenção.</td>
+</tr>
+<tr>
+<td>Lote retido para conferência</td>
+<td>Mostrar contagens e motivo nas configurações. Reconsultar a fonte antes de confirmar. Autorizar somente a diferença verificada e registrar o responsável.</td>
+</tr>
+<tr>
+<td>Reinício, atraso ou reserva vencida</td>
+<td>Invalidar a reserva anterior, recuperar trabalhos interrompidos e exigir geração atual antes da publicação.</td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="testes" data-i="8"><div class="sectiontitle"><h2>Validação e operação</h2></div><h3>Testes obrigatórios por entrega</h3>
+<div class="twrap"><table>
+<thead>
+<tr>
+<th>Prova</th>
+<th>Como verificar</th>
+<th>Condição de liberação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A · Isolamento</td>
+<td>Iniciar desenvolvimento e testes em separado. Ocupar a porta do teste e observar a falha.</td>
+<td>Nenhuma abertura de escrita na base de uso. Nenhuma chamada a Notion ou IA reais nos testes.</td>
+</tr>
+<tr>
+<td>A · Migração</td>
+<td>Cobrir banco vazio, legado, esquema futuro, cópia inválida, interrupção em cada fase, mídia, WAL e reaplicação.</td>
+<td>Zero inconsistências estruturais e nenhuma divergência inexplicada de IDs, versões ou visibilidade.</td>
+</tr>
+<tr>
+<td>A · Concorrência</td>
+<td>Aguardar mídia em um lote, expirar a reserva, publicar outro e soltar o primeiro. Simular queda de seis IDs para um.</td>
+<td>Revisão publicada intacta, tentativa obsoleta rejeitada e queda parcial retida.</td>
+</tr>
+<tr>
+<td>A · Mapa</td>
+<td>Mudar nome, camada e frente, criar relações compartilhadas e ambíguas, retirar e reinserir alvo e reprocessar.</td>
+<td>Resultado incremental equivale ao integral quando houver incremento. A mesma entidade conta uma vez no seu recorte.</td>
+</tr>
+<tr>
+<td>A · Interface</td>
+<td>Testar em 390 e 1.280 px. Abrir trecho no mapa, alternar Leitura e Markdown, seguir link, mudar versão, abrir Perguntar, fechar painéis e voltar. Testar lista com filtros e rolagem.</td>
+<td>Destaque temporário no trecho exato, cópia preservada, Escape fecha uma camada, foco, câmera e filtros retornam ao ponto de origem.</td>
+</tr>
+<tr>
+<td>B · Acesso e busca</td>
+<td>Misturar espaços, permissões, versões antigas, escopos ambíguos, provedor indisponível e revogação em andamento.</td>
+<td>Zero resultados proibidos, citações corretas e nenhuma chamada externa quando a política impedir.</td>
+</tr>
+<tr>
+<td>C · Efeitos</td>
+<td>Interromper após aceitar, repetir mensagem, revogar aprovação e acionar a pausa geral.</td>
+<td>Zero efeitos duplicados ou sem aprovação. Todo resultado incerto permanece rastreável.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Indicadores e limites de partida</h3>
+<p>Os limites abaixo são metas de engenharia propostas, ainda sem validação de capacidade. Medir o mesmo equipamento, tamanho de resposta e carga antes e depois. Separar processamento local, rede, modelo externo e renderização.</p>
+<ul>
+<li><strong>Integridade.</strong> Zero ponteiros inválidos, efeitos duplicados, acessos indevidos e revisões publicadas reescritas. Um caso interrompe a liberação.</li>
+<li><strong>Atualização.</strong> Medir duração, falhas consecutivas, última publicação, último sucesso e lotes retidos. Com a aplicação ligada e sincronização configurada a cada 15 minutos, avisar após dois ciclos sem sucesso. Não confundir lote sem alterações com falha.</li>
+<li><strong>Desempenho.</strong> Repetir o cenário sintético de 14, 140 e 1.400 páginas, mais um cenário com mídia e relações. Após aquecimento, coletar ao menos 100 consultas por cenário e comparar mediana e p95. Meta inicial para 1.400 páginas de até 200 ms de p95 no servidor para mapa já publicado e busca local, medidos separadamente. Registrar também tamanho dos retornos e tempo de bloqueio na escrita.</li>
+<li><strong>Busca.</strong> Começar com pelo menos 60 consultas fictícias rotuladas, cobrindo códigos exatos, paráfrases, justificativas, consultas sem resposta, escopos e referências desatualizadas. Comparar por categoria. Aumentar a amostra se a diferença ficar inconclusiva.</li>
+<li><strong>Execução.</strong> Medir idade da fila, taxa de conclusão, repetição, cancelamento, custo estimado e observado, tempo até aprovação e ações em reconciliação. Definir teto financeiro e prazo útil com o responsável antes de ativar o piloto.</li>
+</ul>
+<h3>Roteiro de validação técnica</h3>
+<p>No ambiente isolado criado em A0, com as dependências travadas e o reaproveitamento de servidor desligado, executar os comandos existentes. O último comando recebe o caminho de uma cópia de teste com o esquema compatível.</p>
+<pre><code class="language-sh">npm test
+npm run build
+COMPILED=1 npm run test:ui
+node scripts/auditar-base.mjs &quot;${BANCO_DE_TESTE:?Defina o caminho da cópia isolada}&quot;
+</code></pre>
+<p>Arquivar resultado dos testes, versão compilada, diagnóstico, diferenças de contrato, prova de restauração e procedimento de retorno por entrega. Validar separadamente a versão efetivamente iniciada pelo atalho. Uma compilação aprovada em cópia isolada cobre apenas aquela cópia.</p>
+<h3>Onde começar no código</h3>
+<div class="twrap"><table>
+<thead>
+<tr>
+<th>Trabalho</th>
+<th>Arquivos atuais</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A0 · Ambiente</td>
+<td><a href="../start.mts">Atalho</a>, <a href="../vite.config.ts">Vite</a>, <a href="../playwright.config.ts">Playwright</a>, <a href="../package.json">scripts</a></td>
+</tr>
+<tr>
+<td>A1 e A2 · Banco e publicação</td>
+<td><a href="../server/storage.ts">Persistência</a>, <a href="../server/storage.test.ts">testes</a>, <a href="../server/api.ts">API e agendador</a>, <a href="../server/notion.ts">importador</a>, <a href="../server/images.ts">mídia</a></td>
+</tr>
+<tr>
+<td>A3 · Mapa</td>
+<td><a href="../src/methods/hierarchy.ts">Hierarquia</a>, <a href="../src/arc/zoom-data.ts">modelo visual</a>, <a href="../src/notion/Sync.tsx">sincronização do cliente</a>, <a href="../src/notion/Notion.tsx">lista e mapa</a></td>
+</tr>
+<tr>
+<td>A3 · Continuidade visual</td>
+<td><a href="../src/store.tsx">Navegação</a>, <a href="../src/arc/SemanticZoom.tsx">zoom</a>, <a href="../src/notion/DocumentDrawer.tsx">leitor</a>, <a href="../src/notion/Markdown.tsx">destaque</a>, <a href="../tests/notion.spec.ts">testes do leitor</a>, <a href="../tests/immersive.spec.ts">testes imersivos</a></td>
+</tr>
+<tr>
+<td>B · Consulta</td>
+<td><a href="../server/snippets.ts">Prévias</a>, <a href="../server/evidence.ts">evidências</a>, <a href="../server/ask.ts">IA</a>, <a href="../src/notion/Questions.tsx">perguntas</a>, <a href="../src/notion/answers.ts">contrato</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Primeira mudança executável.</strong> Concluir A0.1–A0.4 em uma entrega independente. A prova de que o ambiente de desenvolvimento não toca a instalação em uso antecede qualquer alteração no esquema. A evidência de partida está na <a href="arquitetura-dados.md">auditoria arquitetural de 16 de dezembro</a>.</p>
+</section><footer>MarketingOS · Planejamento técnico &nbsp; <a href="#inicio">Voltar ao início ↑</a></footer></main></div><script>(()=>{
+const all=q=>Array.from(document.querySelectorAll(q))
+const blocks=all('section')
+const choices=document.getElementById("navSelect")
+const stages=all('details')
+for(const t of all('table')){
+ const rows=Array.from(t.tBodies[0].rows)
+ for(const row of rows)Array.from(row.cells).forEach((c,i)=>c.setAttribute('data-label',t.tHead.rows[0].cells[i].textContent))
+}
+all('.toggle').forEach(button=>{
+ const items=Array.from(button.closest('section').querySelectorAll('details'))
+ const update=()=>{
+  const opened=items.every(item=>item.open)
+  button.setAttribute('aria-expanded',String(opened))
+  button.textContent=opened?'Recolher etapas':'Expandir etapas'
+ }
+ button.addEventListener('click',()=>{const open=!items.every(item=>item.open);items.forEach(item=>item.open=open);update()})
+ items.forEach(item=>item.addEventListener('toggle',update))
+ update()
+})
+document.getElementById('print').addEventListener('click',()=>window.print())
+let old=[]
+window.addEventListener('beforeprint',()=>{old=stages.filter(t=>!t.open);stages.forEach(t=>t.open=true)})
+window.addEventListener('afterprint',()=>{old.forEach(t=>t.open=false);old=[]})
+choices.addEventListener('change',()=>{location.hash=choices.value;document.getElementById(choices.value).scrollIntoView()})
+function syncNav(){
+ let current=blocks[0]
+ for(const block of blocks)if(block.getBoundingClientRect().top<=155)current=block
+ if(document.activeElement!==choices)choices.value=current.id
+ all('nav a').forEach(a=>{if(a.hash==='#'+current.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})
+}
+function go(){
+ const target=document.getElementById(location.hash.slice(1))
+ if(!target)return
+ const item=target.closest('details')
+ if(item){item.open=true;requestAnimationFrame(()=>target.scrollIntoView())}
+}
+window.addEventListener('scroll',syncNav,{passive:true})
+window.addEventListener('hashchange',go)
+go();syncNav()
+})()</script></body></html>

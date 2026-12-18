@@ -1,0 +1,187 @@
+.panel.meetings-panel:not(.expanded) {
+  --drawer-size: min(620px, 100vw);
+}
+.meetings {
+  max-width: 760px;
+}
+.meeting-new, .meeting-history, .meeting-review, .meeting-edit {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  min-width: 0;
+}
+.meetings :is(.segmented, .btn) {
+  align-self: flex-start;
+}
+.meeting-heading, .meeting-heading > span, .meeting-row, .meeting-filename {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--control-gap);
+}
+.meeting-heading {
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.meeting-heading span {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  gap: 6px;
+}
+.meetings p {
+  line-height: 1.56;
+  color: var(--text-secondary);
+}
+.meetings .meeting-small, .meeting-filename small, .meeting-history time {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+.meeting-small {
+  margin-top: -5px;
+}
+.meeting-dot, .meeting-meter i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  background: oklch(62% .21 25);
+  border-radius: 50%;
+}
+.meeting-meter {
+  background: var(--surface-raised);
+  border: 1px solid var(--edge);
+  padding: 18px;
+  border-radius: var(--radius-panel);
+}
+.meeting-meter > div:first-child {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: var(--foreground);
+}
+.meeting-meter span {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-2xl);
+}
+.meeting-meter > div + div {
+  height: 5px;
+  overflow: hidden;
+  margin-top: 16px;
+  border-radius: var(--radius-pill);
+  background: var(--border-strong);
+}
+.meeting-meter > div > div {
+  height: 100%;
+  transform-origin: left;
+  background: var(--success);
+  transition: transform 110ms linear;
+}
+.meeting-review audio {
+  width: 100%;
+  height: 42px;
+}
+.meeting-filename {
+  flex-wrap: nowrap;
+  color: var(--text-secondary);
+}
+.meeting-filename span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+.meeting-options, .meeting-history {
+  border-top: 1px solid var(--border);
+  padding-top: 22px;
+}
+.meeting-options {
+  margin-top: 8px;
+}
+.meeting-options .btn[aria-expanded='true'] {
+  background: var(--surface-selected);
+  color: var(--foreground);
+}
+.meeting-options .btn span {
+  color: var(--text-secondary);
+}
+.meeting-edit {
+  background: var(--surface-raised);
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-panel);
+  padding: 16px;
+  margin-top: 12px;
+  gap: 10px;
+}
+.meetings label {
+  font-weight: var(--weight-medium);
+}
+.meeting-edit textarea {
+  resize: vertical;
+  padding-block: 10px;
+  min-height: 90px;
+  line-height: 1.65;
+}
+.meetings p a, .meetings .alert button {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.meetings p a svg {
+  display: inline;
+}
+.meetings .meeting-key-note {
+  font-size: var(--text-xs);
+  color: var(--warning);
+}
+.meeting-history {
+  margin-top: 24px;
+}
+.meeting-history:first-child {
+  margin: 0 0 24px;
+  padding: 0 0 22px;
+  border-top: 0;
+  border-bottom: 1px solid var(--border);
+}
+.meeting-history li + li {
+  border-top: 1px solid var(--border-subtle);
+}
+.meeting-history li button {
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto 1fr auto auto;
+  width: 100%;
+  padding: 13px 8px;
+  gap: 10px;
+  border-radius: var(--radius-md);
+}
+.meeting-history li button:hover {
+  background: var(--surface-hover);
+}
+.meeting-history li svg {
+  color: var(--text-secondary);
+}
+.meeting-history time {
+  font-variant-numeric: tabular-nums;
+}
+@container panel (max-width: 445px) {
+  .meeting-history li button {
+    grid-template-columns: auto 1fr auto;
+    gap: 5px 8px;
+  }
+  .meeting-history time {
+    grid-column: 2;
+  }
+  .meeting-history li svg:last-child {
+    grid-column: 3;
+    grid-row: 1 / 3;
+  }
+  .meetings .meeting-row > .btn, .meeting-new > .segmented {
+    flex: 1 1 auto;
+    align-self: stretch;
+  }
+  .meeting-new > .segmented button {
+    flex: 1;
+    padding-inline: 5px;
+  }
+}

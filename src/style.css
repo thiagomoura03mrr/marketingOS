@@ -1,0 +1,207 @@
+@import 'tailwindcss';
+@import './design-system/preview/tokens.css';
+@import './design-system/tokens.css';
+@import './design-system/base.css';
+@import './design-system/components.css';
+@import './design-system/preview/preview.css';
+
+.app,
+main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+}
+/* The application keeps one scroll owner per view. Resizing the rail only
+   changes the space available to the map or the library. */
+.ds-workspace {
+  min-width: 0;
+}
+.ds-workspace > main {
+  container: ds / inline-size;
+  flex: 1;
+  overflow: hidden;
+  background: var(--surface);
+}
+.ds-workspace .ds-bar {
+  padding-inline: var(--gutter);
+  width: 100%;
+  flex: none;
+  border-bottom: var(--line);
+  white-space: nowrap;
+}
+.ds-workspace .ds-current {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ds-workspace .ds-tools,
+.ds-workspace .control-group {
+  flex: none;
+}
+.ds-workspace .ds-crumb:hover {
+  color: inherit;
+}
+.ds-workspace .ds-tools > .btn {
+  background: transparent;
+  box-shadow: none;
+  font-weight: var(--font-normal);
+  color: var(--text-secondary);
+}
+.ds-workspace .ds-tools > .meetings-trigger:hover {
+  color: var(--foreground);
+  background: var(--action-secondary-hover);
+}
+.ds-workspace .ds-tools > .meetings-trigger[data-phase="recording"] {
+  color: var(--danger);
+}
+.ds-workspace .btn.primary[aria-label="Perguntar"] {
+  background: var(--primary);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  color: var(--on-primary);
+  font-weight: var(--font-medium);
+}
+.ds-workspace .btn.primary[aria-label="Perguntar"]:hover {
+  background: var(--primary-hover);
+}
+.ds-workspace .ds-search {
+  border-color: var(--border-strong);
+}
+.ds-workspace .ds-toggle {
+  margin-left: calc(-1 * var(--space-2));
+}
+.ds-workspace .control-group {
+  gap: 1px;
+}
+.ds-workspace .ds-sidebar a:focus-visible,
+.workspace-utilities button:focus-visible {
+  outline-offset: -2px;
+}
+.workspace-recording {
+  margin-left: auto;
+  margin-right: var(--space-2);
+  color: var(--danger);
+}
+.workspace-utilities {
+  margin-top: auto;
+  padding-top: var(--nav-gap);
+  padding-bottom: max(var(--space-4), env(safe-area-inset-bottom));
+}
+.workspace-utilities button {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  min-height: var(--height-navigation);
+  width: calc(100% + 2 * var(--space-3));
+  padding-inline: var(--space-3);
+  margin-inline: calc(-1 * var(--space-3));
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+}
+.workspace-utilities button:hover {
+  background: var(--surface-elevated);
+  color: var(--text-primary);
+}
+.workspace-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--inset) var(--inset) 0;
+  flex: none;
+}
+@container ds (max-width: 850px) {
+  .ds-workspace .ds-bar { padding-inline: var(--space-4); }
+  .ds-workspace .ds-search { width: var(--height-control); justify-content: center; }
+  .ds-workspace .ds-search :is(span, kbd) { display: none; }
+}
+@container ds (max-width: 670px) {
+  .ds-workspace .ds-bar { padding-block: var(--space-3); }
+  .ds-workspace .ds-tools .btn,
+  .ds-workspace .ds-search {
+    width: var(--height-control);
+    padding-inline: 0;
+  }
+  .ds-workspace .ds-tools .btn > span,
+  .ds-workspace .ds-tools .meetings-trigger > svg:last-child { display: none; }
+}
+@container ds (max-width: 510px) {
+  .ds-workspace .ds-tools { gap: var(--space-1); }
+  .ds-workspace .ds-current { font-size: var(--text-base); }
+  .ds-workspace .ds-current span { display: none; }
+  .ds-workspace .ds-bar:has(.control-group) .ds-current { display: none; }
+}
+.workspace-dock {
+  flex: none;
+  align-self: center;
+  width: max-content;
+  max-width: calc(100% - 2 * var(--inset));
+  margin-block: 10px max(var(--inset), env(safe-area-inset-bottom));
+  padding: 4px;
+  z-index: 1;
+}
+.view-selector {
+  display: flex;
+  min-width: 0;
+}
+.workspace-dock .segmented {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.workspace-dock .segmented button {
+  font-size: var(--text-xs);
+}
+@container sources (max-width: 955px) {
+  .workspace-controls,
+  .workspace-dock {
+    --inset: 12px;
+  }
+}
+@container sources (max-width: 620px) {
+  .workspace-dock .segmented button {
+    padding-inline: 9px;
+    gap: 5px;
+  }
+}
+.btn.meetings-trigger {
+  border-radius: var(--radius-pill);
+  gap: 7px;
+}
+.dropdown.meetings-menu [role='menuitem'] {
+  gap: 10px;
+  padding: 9px 11px;
+  justify-content: flex-start;
+  animation: show-meeting-item var(--duration-fast) var(--ease-standard) backwards;
+}
+.meetings-menu [role='menuitem']:nth-child(2) { animation-delay: 14ms; }
+.meetings-menu [role='menuitem']:nth-child(3) { animation-delay: 28ms; }
+.meetings-menu [role='menuitem']:nth-child(n+4) { animation-delay: 42ms; }
+.meetings-menu [role='menuitem']:nth-child(n+6) { animation-delay: 56ms; }
+.meetings-menu [role='menuitem']:nth-child(n+8) { animation-delay: 70ms; }
+@keyframes show-meeting-item {
+  from { opacity: 0; }
+}
+.meetings-menu [role='menuitem'] svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--text-secondary);
+}
+.meetings-menu [role='menuitem'][data-highlighted] svg {
+  color: var(--foreground);
+}
+.meetings-trigger[data-phase='recording'] {
+  color: var(--danger);
+  border-color: var(--danger-border);
+}
+.meetings-trigger:is([data-phase='ready'], [data-phase='sending']) svg:first-child {
+  color: var(--success);
+}
+@container sources (max-width: 390px) {
+  .workspace-dock .segmented button {
+    padding-inline: 7px;
+  }
+}

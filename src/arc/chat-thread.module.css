@@ -1,0 +1,154 @@
+/* Arc Chat Thread + Chat Composer · https://uiarc.dev/r/chat-thread.json */
+.viewport {
+  position: relative;
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+}
+.scroller {
+  min-height: 0;
+  flex: 1;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+.track {
+  overflow: clip;
+}
+.content {
+  padding: 12px var(--panel-gutter) 20px;
+  will-change: transform;
+}
+.list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  gap: 14px;
+}
+.row {
+  position: relative;
+  display: flex;
+  min-width: 0;
+}
+.row[data-mine] {
+  justify-content: flex-end;
+}
+.bubble {
+  min-width: 0;
+  max-width: 100%;
+  padding: 8px 13px 9px;
+  border-radius: var(--radius-panel);
+  background: var(--surface-raised);
+  color: var(--foreground);
+  font-size: var(--text-sm);
+  line-height: var(--leading-reading);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.row[data-mine] .bubble {
+  max-width: 84%;
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.pill {
+  position: absolute;
+  z-index: 6;
+  bottom: 12px;
+  left: 50%;
+  translate: -50% 0;
+  display: inline-flex;
+  height: var(--control-inner);
+  align-items: center;
+  gap: 6px;
+  padding: 0 14px 0 11px;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-pill);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-floating);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+}
+.pill:active {
+  scale: 0.97;
+}
+
+.composer {
+  display: grid;
+  gap: 6px;
+  padding: 12px var(--panel-gutter) 0;
+}
+.box {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: flex-end;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-control);
+  background: var(--glass);
+  transition: border-color var(--duration-fast) var(--ease-standard);
+}
+.box:focus-within {
+  border-color: var(--accent);
+}
+.field {
+  position: relative;
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  border-radius: var(--radius-control);
+}
+.mirror,
+.textarea {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 9px 6px 9px 14px;
+  border: 0;
+  font: inherit;
+  font-size: var(--text-base);
+  letter-spacing: var(--tracking-body);
+  line-height: 22px;
+  overflow-wrap: break-word;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.mirror {
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.textarea {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  display: block;
+  resize: none;
+  overflow-y: auto;
+  background: transparent;
+  color: var(--foreground);
+  outline: none;
+  scrollbar-width: none;
+}
+.box .send {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--control-inner);
+  flex: none;
+  margin: 0 4px 4px 0;
+  overflow: hidden;
+  padding: 0;
+}
+.sendIcon {
+  display: grid;
+  grid-area: 1 / 1;
+  place-items: center;
+}

@@ -1,0 +1,92 @@
+/* Arc UI · https://uiarc.dev/r/segmented-control.json
+   Padding lives on the frame so the map dock can supply its own inset. */
+.segmented {
+  display: inline-flex;
+  flex-shrink: 1;
+  min-width: 0;
+  max-width: 100%;
+  padding: 2px;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-control);
+  background: var(--glass);
+  box-shadow: var(--shadow-resting);
+}
+.segmented-track {
+  --fade-start: 0px;
+  --fade-end: 0px;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  gap: 2px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  border-radius: var(--radius-md);
+  scrollbar-width: none;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black var(--fade-start),
+    black calc(100% - var(--fade-end)),
+    transparent
+  );
+}
+.segmented-track::-webkit-scrollbar {
+  display: none;
+}
+.segmented-track[data-fade-start] {
+  --fade-start: 20px;
+}
+.segmented-track[data-fade-end] {
+  --fade-end: 20px;
+}
+.segmented button {
+  position: relative;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--control-inner);
+  padding-inline: 12px;
+  gap: 7px;
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-size: var(--text-control);
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  white-space: nowrap;
+  outline-offset: -2px;
+}
+.segmented svg {
+  width: 15px;
+  height: 15px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .segmented button:hover {
+    color: var(--foreground);
+  }
+}
+.segmented button:active,
+.segmented button[aria-pressed='true'] {
+  color: var(--foreground);
+}
+/* One sliding highlight under all labels, including icon-only segments. */
+.segmented-selection {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--surface-selected);
+  box-shadow: var(--shadow-resting);
+  pointer-events: none;
+}
+.segmented[data-full-width] {
+  display: flex;
+  width: 100%;
+}
+.segmented[data-full-width] button {
+  flex: 1 1 0;
+  min-width: max-content;
+}

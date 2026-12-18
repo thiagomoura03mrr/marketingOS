@@ -1,0 +1,83 @@
+/* Arc Rich Text Editor · https://uiarc.dev/r/rich-text-editor.json */
+.root {
+  position: relative;
+  width: 100%;
+  container-type: inline-size;
+  color: var(--foreground);
+  font-family: var(--font-body);
+  letter-spacing: var(--tracking-body);
+}
+.editor > [contenteditable] {
+  min-height: 8rem;
+  max-height: 40vh;
+  padding: 12px 14px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  outline: none;
+  overflow-wrap: anywhere;
+  cursor: text;
+  caret-color: var(--accent);
+}
+.editor > [contenteditable]::selection,
+.editor [contenteditable] *::selection {
+  background: color-mix(in oklab, var(--accent) 22%, transparent);
+}
+.toolbar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  width: fit-content;
+  max-width: 100%;
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  background: var(--surface-raised);
+  transition:
+    border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+}
+.toolbar[data-floating] {
+  border-color: var(--edge);
+  box-shadow: var(--shadow-floating);
+}
+.divider {
+  width: 1px;
+  height: 18px;
+  margin: 0 4px;
+  background: var(--edge);
+}
+.tool {
+  display: grid;
+  width: var(--control-inner);
+  height: var(--control-inner);
+  flex: none;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-secondary);
+}
+.tool:active {
+  transform: scale(0.96);
+}
+.tool:focus-visible,
+.tool:enabled:hover {
+  background: var(--surface-muted);
+  color: var(--foreground);
+}
+.tool[aria-pressed='true'] {
+  background: var(--surface-selected);
+  color: var(--foreground);
+}
+@container (max-width: 240px) {
+  .divider {
+    display: none;
+  }
+  .toolbar {
+    gap: 0;
+  }
+}

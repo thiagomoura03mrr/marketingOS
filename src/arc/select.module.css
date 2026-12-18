@@ -1,0 +1,66 @@
+/* Arc UI Select · https://uiarc.dev/r/select.json */
+.trigger {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition:
+    border-color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+}
+.trigger:has(select:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.trigger[data-disabled] {
+  opacity: 0.5;
+}
+.control {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.control:disabled {
+  cursor: not-allowed;
+}
+.valueText {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.valueText > span {
+  grid-area: 1 / 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.valueText > [data-placeholder] {
+  color: var(--text-muted);
+}
+.chevron {
+  flex: none;
+  transition:
+    transform var(--duration-spring) var(--ease-spring),
+    color var(--duration-fast) var(--ease-standard);
+}
+.trigger:has(select:open) .chevron {
+  transform: rotate(180deg);
+}
+.inline {
+  gap: 6px;
+  font: inherit;
+  color: inherit;
+}
+@media (hover: hover) and (pointer: fine) {
+  .trigger:hover:not([data-disabled], .inline) {
+    border-color: var(--border-strong);
+    background: var(--surface-muted);
+  }
+}

@@ -1,0 +1,125 @@
+/* The catalog owns the scale. Existing controls, portals and canvas read these semantic names. */
+:root {
+  color-scheme: dark;
+  --surface: var(--surface-page);
+  --surface-muted: var(--surface-card);
+  --foreground: var(--text-primary);
+  --border: var(--border-subtle);
+  --accent: var(--text-emphasis);
+  --success: var(--status-success-text);
+  --warning: var(--status-warning-text);
+  --danger: var(--status-error-text);
+  --shadow-resting: var(--shadow-sm);
+  --shadow-floating: var(--shadow-md);
+  --radius-control: var(--radius-md);
+  --radius-panel: var(--radius-xl);
+  --radius-pill: var(--radius-full);
+  --text-control: var(--text-base);
+  --weight-medium: var(--font-medium);
+  --weight-strong: var(--font-semibold);
+  --tracking-title: var(--tracking-display);
+  --tracking-body: -.015em;
+  --leading-body: 1.42857;
+  --leading-reading: 1.65;
+  --font-body: var(--font-sans);
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: linear(
+    0,
+    0.0213,
+    0.0739,
+    0.1443,
+    0.2235,
+    0.305,
+    0.3849,
+    0.4606,
+    0.5305,
+    0.594,
+    0.6508,
+    0.7011,
+    0.7452,
+    0.7836,
+    0.8168,
+    0.8454,
+    0.8699,
+    0.8907,
+    0.9084,
+    0.9234,
+    0.9361,
+    0.9467,
+    0.9557,
+    0.9632,
+    0.9694,
+    0.9747,
+    0.979,
+    0.9826,
+    0.9857,
+    0.9882,
+    0.9902,
+    0.992,
+    0.9934,
+    0.9946,
+    0.9955,
+    0.9963,
+    1
+  );
+  --duration-instant: 100ms;
+  --duration-fast: 150ms;
+  --duration-standard: 200ms;
+  --duration-considered: 360ms;
+  --duration-spring: 440ms;
+
+  /* Immersive toolbar and its compact buttons */
+  --inset: var(--space-4);
+  --control: var(--height-control);
+  --control-inner: calc(var(--control) - 6px);
+  --control-gap: var(--space-2);
+  --glass: var(--surface-subtle);
+  --edge: var(--border-default);
+  --blur: blur(14px);
+  --float-shadow: var(--shadow-sm);
+  --surface-selected: var(--surface-elevated);
+  --primary: var(--action-primary);
+  --primary-hover: var(--action-primary-hover);
+  --on-primary: var(--action-primary-text);
+
+  /* Semantic emphasis and long-form reading */
+  --backdrop: var(--surface-overlay);
+  --text-reading: var(--text-emphasis);
+  --warning-bg: var(--status-warning-subtle);
+  --warning-border: color-mix(in oklab, var(--warning) 25%, var(--surface-raised));
+  --danger-bg: var(--status-error-subtle);
+  --danger-border: color-mix(in oklab, var(--danger) 25%, var(--surface-raised));
+
+  /* Notion sources and document types */
+  --source-accent: #b39bfa;
+  --source-synthesis: #78d4bd;
+  --kind-method: var(--accent-flow);
+  --kind-governance: var(--text-emphasis);
+  --kind-routine: var(--status-warning-text);
+
+  /* Notion status options on the dark map. */
+  --notion-status-approved: var(--accent);
+  --notion-status-default: var(--text-secondary);
+  --notion-status-gray: var(--text-emphasis);
+  --notion-status-brown: #ccaa95;
+  --notion-status-orange: #ff9e64;
+  --notion-status-yellow: var(--status-warning-text);
+  --notion-status-green: var(--success);
+  --notion-status-blue: #86b6fe;
+  --notion-status-purple: #c8a4fa;
+  --notion-status-pink: #f58dc2;
+  --notion-status-red: #fa9695;
+
+  --page-width: 1200px;
+  --page-gutter: clamp(16px, 4cqi, 48px);
+  --page-top: clamp(24px, 3cqi, 40px);
+}
+[data-kind='Metodologia'] {
+  --kind-color: var(--kind-method);
+}
+[data-kind='Governança'] {
+  --kind-color: var(--kind-governance);
+}
+[data-kind='Rotina'] {
+  --kind-color: var(--kind-routine);
+}

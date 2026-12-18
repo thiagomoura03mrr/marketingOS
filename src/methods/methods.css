@@ -1,0 +1,117 @@
+.method-filters [data-kind] svg {
+  color: var(--kind-color, var(--text-secondary));
+}
+.method-filters .structure-trigger {
+  flex: none;
+}
+.structure-trigger span {
+  max-width: 135px;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.structure-dialog[role='dialog'] {
+  width: min(100vw - 24px, 534px);
+  overscroll-behavior: contain;
+}
+.structure-form,
+.structure-field,
+.structure-preview {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  font-size: var(--text-sm);
+}
+.structure-field,
+.structure-preview {
+  gap: 8px;
+}
+.structure-field > span:first-child {
+  font-weight: var(--weight-medium);
+}
+.structure-form p {
+  margin: 0;
+  font-size: var(--text-control);
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+.structure-form .amber {
+  color: var(--warning);
+}
+.structure-form .setting-row {
+  width: 100%;
+  padding-block: 4px;
+}
+.structure-form .segmented button {
+  padding-inline: 8px;
+}
+.structure-choices,
+.structure-actions,
+.structure-path,
+.structure-summary,
+.structure-path span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.structure-choices > :first-child {
+  flex: 1;
+}
+.structure-actions {
+  justify-content: flex-end;
+}
+.structure-preview {
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border-strong);
+  padding: 14px;
+  background: var(--surface);
+  line-height: var(--leading-body);
+  overflow-wrap: anywhere;
+}
+.structure-path {
+  flex-wrap: wrap;
+  row-gap: 6px;
+  font-weight: var(--weight-medium);
+}
+.structure-path span {
+  min-width: 0;
+  max-width: 100%;
+}
+.structure-summary,
+.structure-path svg {
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+}
+.structure-form svg {
+  flex: none;
+}
+@media (max-width: 500px) {
+  .structure-form .segmented-track {
+    flex-wrap: wrap;
+  }
+  .structure-form .segmented button {
+    flex: 1 0 46%;
+    padding-inline: 3px;
+    font-size: var(--text-xs);
+  }
+}
+@container (max-width: 1210px) {
+  .method-filters .structure-trigger span {
+    display: none;
+  }
+}
+@container (max-width: 1080px) {
+  .method-map.immersive .method-filters .btn.glass {
+    font-size: 0;
+    gap: 0;
+    padding-inline: 9px;
+  }
+}
+@container (max-width: 725px) {
+  .method-map.immersive .method-filters {
+    gap: 0;
+  }
+  .method-map.immersive .method-filters .btn.glass {
+    padding-inline: 6px;
+  }
+}

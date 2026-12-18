@@ -1,0 +1,189 @@
+.meeting-transcript {
+  container: meeting-transcript / inline-size;
+  --transcript-inset: clamp(14px, 4cqi, 24px);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.meeting-transcript > header,
+.transcript-page {
+  width: 100%;
+  max-width: 800px;
+  margin-inline: auto;
+  padding: 14px var(--transcript-inset);
+}
+.meeting-transcript > header {
+  flex: none;
+}
+.transcript-actions,
+.transcript-tools,
+.transcript-meta,
+.transcript-speakers,
+.transcript-byline,
+.transcript-dialog > div:last-child {
+  display: flex;
+  gap: var(--control-gap);
+  align-items: center;
+}
+.transcript-actions {
+  gap: 2px;
+  margin-bottom: 16px;
+}
+.transcript-actions > .btn:first-child {
+  margin-right: auto;
+}
+.transcript-actions .transcript-summary-toggle {
+  margin-inline-end: 6px;
+  border-radius: var(--radius-pill);
+}
+header[data-notes='true'] .transcript-actions {
+  margin-bottom: 0;
+}
+.previous-summary {
+  display: flex;
+  margin: 14px auto;
+}
+.transcript-actions > .icon-btn:last-child:hover {
+  color: var(--danger);
+  background: var(--danger-bg);
+}
+.meeting-transcript .panel-title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.transcript-meta {
+  margin: 4px 0 12px;
+  min-height: var(--control-inner);
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+.transcript-speakers {
+  gap: 6px;
+  padding-inline: 6px;
+  min-height: var(--control-inner);
+  border-radius: var(--radius-md);
+}
+.transcript-speakers:hover {
+  background: var(--surface-muted);
+  color: var(--foreground);
+}
+.transcript-tools .field {
+  flex: 1;
+}
+.transcript-tools .segmented {
+  flex: none;
+}
+.transcript-scroll {
+  border-top: 1px solid var(--border);
+  flex: 1;
+}
+.transcript-page {
+  padding-block: 20px 8vh;
+}
+.transcript-turn {
+  display: grid;
+  grid-template-columns: minmax(110px, 21%) minmax(0, 1fr);
+  gap: 16px;
+}
+.transcript-turn + .transcript-turn {
+  margin-top: 24px;
+}
+.transcript-byline {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 3px;
+  padding-top: 3px;
+}
+.transcript-byline strong {
+  color: var(--foreground);
+  font-weight: var(--weight-strong);
+}
+.transcript-byline span {
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-xs);
+}
+.transcript-text {
+  color: var(--text-reading);
+  font-size: var(--text-base);
+  line-height: var(--leading-reading);
+  white-space: pre-wrap;
+}
+.transcript-text mark {
+  color: var(--foreground);
+  background: color-mix(in oklab, var(--warning) 30%, var(--surface));
+  border-radius: 3px;
+}
+.transcript-dialog {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.transcript-dialog > div:last-child {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+@container meeting-transcript (max-width: 530px) {
+  .transcript-turn {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .transcript-byline {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 10px;
+    padding: 0;
+  }
+  .transcript-byline span {
+    flex: none;
+  }
+}
+@container meeting-transcript (max-width: 420px) {
+  .transcript-actions {
+    flex-wrap: wrap;
+  }
+  .transcript-actions .transcript-summary-toggle {
+    margin-inline-end: 0;
+    padding-inline: 7px;
+  }
+  .transcript-tools {
+    flex-wrap: wrap;
+  }
+  .transcript-tools .field {
+    flex-basis: 100%;
+  }
+  .meeting-transcript .panel-title {
+    font-size: 18px;
+  }
+  .transcript-actions {
+    margin-bottom: 12px;
+  }
+  .transcript-meta {
+    margin-bottom: 6px;
+  }
+}
+@container meeting-transcript (max-width: 346px) {
+  header[data-notes='false'] .transcript-summary-toggle {
+    order: 1;
+    flex-basis: 100%;
+    margin-top: 6px;
+  }
+}
+@media (max-height: 420px) {
+  .meeting-transcript > header {
+    padding-block: 8px;
+  }
+  .transcript-actions {
+    margin-bottom: 4px;
+  }
+  .transcript-meta {
+    margin-block: 2px;
+  }
+}

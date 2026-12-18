@@ -1,0 +1,142 @@
+/* MarketingOS · tema compartilhado pela operação, pelo MVP e pelo catálogo */
+:root {
+  /* Texto */
+  --text-primary: #f6f5f3;
+  --text-emphasis: #cccbca;
+  --text-secondary: #949493;
+  --text-muted: #696968;
+  --text-subtle: #545353;
+  --text-disabled: #444342;
+  --text-masked: #626262;
+  --text-on-dark: #f6f5f3;
+  --text-on-light: #201f1f;
+  --text-placeholder: #949493;
+
+  /* Superfícies */
+  --surface-sunken: #1a1a1a;
+  --surface-page: #201f1f;
+  --surface-subtle: #242323;
+  --surface-raised: #262525;
+  --surface-sidebar: #292828;
+  --surface-card: #292828;
+  --surface-hover: #2c2b2b;      /* aprox. */
+  --surface-elevated: #343332;
+  --surface-inverse: #d9d8d6;
+  --surface-overlay: rgba(16, 15, 15, 0.72); /* não observado */
+
+  /* Ações */
+  --action-primary: #d9d8d6;
+  --action-primary-hover: #f6f5f3;  /* aprox. */
+  --action-primary-text: #201f1f;
+  --action-secondary: transparent;
+  --action-secondary-hover: #292828; /* aprox. */
+  --action-secondary-text: #f6f5f3;
+  --action-ghost-text: #949493;
+  --action-ghost-hover: #f6f5f3;    /* aprox. */
+  --action-chip: #242323;
+  --action-chip-hover: #2c2b2b;     /* aprox. */
+
+  /* Bordas */
+  --border-strong: #4b4a4a;
+  --border-default: #434241;
+  --border-subtle: #313130;
+  --border-divider: #2a2a2a;
+  --border-focus: #8f8e8e;
+  --border-chart-axis: #403f3f;
+
+  --border-width-default: 1px;
+  --border-width-focus: 2px;
+  --border-width-indicator: 3px;
+
+  /* Status */
+  --status-error: #df514f;
+  --status-error-text: #e6918f;
+  --status-error-subtle: #412828;
+  --status-success: #4e8e5e;
+  --status-success-text: #8fb697;
+  --status-success-subtle: #242924;
+  --status-warning: #d4a24c;        /* não observado */
+  --status-warning-text: #e3c48f;   /* não observado */
+  --status-warning-subtle: #3a3224; /* não observado */
+  --accent-info: #627bc7;
+  --accent-flow: #ceb7ad;
+
+  /* Dados */
+  --data-expense-1: #e26f6e;
+  --data-expense-2: #de4541;
+  --data-expense-3: #822d2a;
+  --data-expense-4: #5c2826;        /* aprox. */
+  --data-sparkline: #7f7e7d;
+  --data-track: #3d3c3c;
+
+  --data-label: #888786;
+  --data-label-active: #e3e2e1;
+
+  /* Tipografia */
+  --font-display: "Tiempos Headline", "Newsreader Variable", "Newsreader", "Source Serif 4", Georgia, serif;
+  --font-sans: "Söhne", "Suisse Int'l", "Inter Variable", "Inter", system-ui, sans-serif;
+  --text-xs: 11px;
+  --leading-xs: 16px;
+  --text-sm: 12px;
+  --leading-sm: 16px;
+  --text-base: 14px;
+  --leading-base: 20px;
+  --text-md: 16px;
+  --leading-md: 24px;
+  --text-lg: 18px;
+  --leading-lg: 26px;
+  --text-xl: 22px;
+  --leading-xl: 28px;
+  --text-2xl: 24px;
+  --leading-2xl: 32px;
+  --text-3xl: 30px;
+  --leading-3xl: 36px;
+  --text-4xl: 36px;
+  --leading-4xl: 44px;
+  --font-normal: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+
+  /* Espaçamento */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Raios */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-full: 9999px;
+
+  /* Sombras */
+  --shadow-none: none;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.24);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.36);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.48);
+
+  /* Layout */
+  --layout-sidebar-width: 408px;
+  --layout-prompt-width: 600px;
+  --layout-content-width: 768px;
+  --layout-wide-width: 1240px;
+
+  /* Componentes */
+  --height-badge: 22px;
+  --height-control: 32px;
+  --height-navigation: 37px;
+  --height-prompt: 142px;
+  --height-gauge: 6px;
+  --height-row: 44px;
+  --height-callout: 72px;
+  --tracking-caps: 0.06em;
+  --tracking-display: -0.035em;
+}

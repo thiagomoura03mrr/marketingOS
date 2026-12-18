@@ -1,0 +1,161 @@
+.panel {
+  --panel-gutter: clamp(16px, 5cqi, 32px);
+  --drawer-size: clamp(490px, 38vw, 610px);
+  container: panel / inline-size;
+  transition: width var(--duration-standard) var(--ease-standard);
+}
+.panel.expanded {
+  --drawer-size: min(1080px, 86vw);
+}
+@media (max-width: 820px) {
+  .panel.expanded {
+    --drawer-size: 100vw;
+  }
+}
+.panel-body {
+  max-width: 840px;
+  width: 100%;
+  margin-inline: auto;
+  padding: var(--panel-gutter);
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+  flex: 1;
+}
+.panel-title {
+  font-size: var(--text-2xl);
+  letter-spacing: var(--tracking-title);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.settings {
+  max-width: 640px;
+}
+.settings p {
+  color: var(--text-secondary);
+  line-height: var(--leading-reading);
+  margin: 8px 0 16px;
+}
+.settings h3 {
+  margin: 24px 0 8px;
+  font-size: var(--text-base);
+}
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding-block: 8px;
+  border-bottom: 1px solid var(--border-subtle);
+  min-height: 44px;
+}
+.setting-row > span:last-child {
+  color: var(--text-secondary);
+  text-align: right;
+}
+.setting-row kbd {
+  white-space: nowrap;
+}
+button.setting-row:hover {
+  background: var(--surface-raised);
+}
+.sync-settings {
+  padding-block-end: 24px;
+  border-bottom: 1px solid var(--border);
+}
+.sync-heading,
+.sync-heading h2,
+.sync-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--control-gap);
+}
+.sync-heading {
+  justify-content: space-between;
+}
+.sync-heading .status[data-state='ok'] {
+  color: var(--success);
+}
+.sync-heading .status[data-state='warning'] {
+  color: var(--warning);
+}
+.sync-guide a {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.sync-guide svg {
+  display: inline;
+}
+.sync-info dd,
+.sync-result {
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.sync-info dd {
+  text-align: right;
+}
+.sync-result:not(:empty) {
+  margin-top: 10px;
+  font-size: var(--text-xs);
+}
+.sync-actions {
+  margin-top: 16px;
+}
+@container panel (max-width: 370px) {
+  .sync-actions .btn {
+    flex: auto;
+  }
+  .sync-info .setting-row {
+    gap: 4px 12px;
+    flex-wrap: wrap;
+  }
+}
+
+/* Questions and references */
+.questions {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 720px;
+  margin-inline: auto;
+}
+.chat-top,
+.chat-disclaimer {
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px var(--panel-gutter);
+  gap: 8px;
+}
+.chat-disclaimer {
+  color: var(--text-secondary);
+  padding-bottom: 16px;
+  text-align: center;
+  justify-content: center;
+}
+.thread {
+  overflow: auto;
+  flex: 1;
+  min-height: 0;
+  padding: 8px var(--panel-gutter) 20px;
+  overscroll-behavior: contain;
+}
+.prompts {
+  margin: clamp(0px, 12dvh - 52px, 76px) auto 0;
+  max-width: 515px;
+}
+.prompts h2 {
+  margin: 16px 0 8px;
+}
+.prompts p {
+  margin-bottom: 20px;
+  line-height: var(--leading-reading);
+}

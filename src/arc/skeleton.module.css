@@ -1,0 +1,47 @@
+/* Arc UI · https://uiarc.dev/r/skeleton.json */
+.root {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  align-items: flex-start;
+  gap: 16px;
+}
+.avatar,
+.line {
+  display: block;
+  flex: none;
+  border-radius: var(--radius-control);
+  background: color-mix(in oklab, var(--border-strong) 38%, var(--surface));
+  animation: skeleton-pulse 1.8s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--index, 0) * 90ms) 11 both;
+}
+.avatar {
+  width: var(--control);
+  height: var(--control);
+  border-radius: var(--radius-pill);
+}
+.lines {
+  display: grid;
+  flex: 1;
+  gap: 12px;
+  padding-top: 4px;
+}
+.line {
+  width: 100%;
+  height: 12px;
+}
+.line:first-child {
+  width: 48%;
+  height: 16px;
+}
+.line:last-child {
+  width: 72%;
+}
+@keyframes skeleton-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.52;
+  }
+}
